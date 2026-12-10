@@ -17,3 +17,13 @@ Spec: docs/product-design.md. Rules: docs/tatweer-guidelines.md.
 ## Iterations
 
 - 00:40 · dd34e50 · four roles built and verified in Chrome: exhibitor holds D-2-3 → designs (lights blocked, no power) → submits → organizer approves → stall shows on the visitor twin; route + queue work; live ops alert at 20:15 (food court 96%).
+- 00:05 · fba6bf4 · drei Html labels → canvas sprites (fixed React unmount errors), aspect-aware twin camera for phones, seed versioning, bilingual footer. Mobile (390 px) and Arabic RTL checked on /visit, /admin, /producer/stall, /youth.
+- 00:15 · cdb1c32 · /how journeys page (4 roles × steps × background jobs), onboarding → plot booking link, docs/proof.md (Milestone 3 test kit).
+
+## Backlog for the next iterations
+1. Organizer onboarding: /admin/setup wizard (event name and dates, grounds template, zone capacities) so the admin has a first-run flow.
+2. Visitor "best time to come": per-zone crowd curve for the evening (from lib/sim) on /visit.
+3. Exhibitor dashboard: my zone's footfall across the evening, and plot fee vs sales.
+4. Impact page: add market-side metrics (plots filled, fees, youth shift hours, alerts handled).
+5. Accessibility pass: focus rings, aria labels on canvas regions, reduced motion (pause walkers).
+6. Lighthouse/perf: lazy-load the twin below the fold on mobile; cap DPR.
