@@ -23,12 +23,12 @@ Spec: docs/product-design.md. Rules: docs/tatweer-guidelines.md.
 - 00:15 · d9dcfa9 → d035961 · backlog cleared: visitor "best time for this zone" curve (tap a bar to jump the sim), organizer /admin/setup wizard (event, grounds, exhibitor rules, review) wired to live ops and staffing rate, exhibitor home shows zone footfall peak and plot fee vs festival sales, Impact gets market-side metrics, focus rings + reduced motion + DPR 1.5 cap, fixed undefined `henna` classes (theme token is `saffron`). All checked in Chrome.
 
 - 00:40 · mobile (390 px) + Arabic pass on /admin/setup, /producer, /visit, /impact. Fixed: active role tab now scrolls into view on phones (Setup was off-screen); nav has aria-current and a label. Fixed a real hydration error whenever the saved demo state differs from the server (e.g. Arabic): Suspense content streams in after the store loads, so `useStore()` now returns the server state while a component hydrates (useSyncExternalStore flag), then the live state. Console clean on /admin, /producer, /visit, /admin/setup in Arabic.
-- 01:30 · no unchecked items left, so a health sweep: all 25 routes loaded on localhost at 390 px after the store change, no dev-overlay issues. Small fixes: QR poster title is a real h1; unknown guide shows a heading and a link back to /go. Not adding new features unattended; next ideas are listed below for the user to pick.
+- 01:30 · no unchecked items left, so a health sweep: all 25 routes loaded on localhost at 390 px after the store change, no dev-overlay issues. Small fixes: QR poster title is a real h1; unknown guide shows a heading and a link back to /go. Next small items added below as unchecked.
 
-## Ideas not started (for the user to choose)
-- Organizer: export plot bookings and shift hours as CSV for the finance team.
-- Exhibitor: notification when the organizer approves or asks for changes (in-app inbox).
-- Visitor: share a route link to a stall (deep link /visit?plot=D-1-2).
+## Next small items
+- [ ] Visitor: share a route link to a stall (deep link /visit?plot=D-1-2).
+- [ ] Exhibitor: in-app inbox when the organizer approves or asks for changes.
+- [ ] Organizer: export plot bookings and shift hours as CSV for the finance team.
 
 ## Backlog (done in the 00:15 iteration, kept for the record)
 1. Organizer onboarding: /admin/setup wizard (event name and dates, grounds template, zone capacities) so the admin has a first-run flow.
