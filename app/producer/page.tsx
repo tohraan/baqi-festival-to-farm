@@ -21,9 +21,11 @@ export default function ProducerHome() {
       <div className="mb-4 flex flex-wrap gap-2">
         <Link className="btn" href="/producer/onboard">{t("Add products by voice", "أضف منتجات بالصوت")}</Link>
         <Link className="btn-ghost" href="/producer/qr">{t("Print stall code", "اطبع رمز الجناح")}</Link>
-        <Link className="btn-ghost" href="/producer/stall">{t("Stall designer (prototype)", "مصمم الجناح (نموذج)")}</Link>
+        <Link className="btn-ghost" href="/producer/plot">{t("My plot and stall", "قطعتي وجناحي")}</Link>
         <a className="btn-ghost" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${msg}`}>{t("Tell buyers on WhatsApp", "أرسل «الصندوق جاهز» عبر واتساب")}</a>
       </div>
+
+      <PlotStatus />
 
       <div className="grid gap-4 lg:grid-cols-[1.3fr_1fr]">
         <div className="card">
@@ -75,6 +77,35 @@ export default function ProducerHome() {
           </ul>
         </div>
       </div>
+    </div>
+  );
+}
+
+function PlotStatus() {
+  const { s, t, tr } = useStore();
+  const plot = s.plots.find((p) => p.producerId === DEMO_PRODUCER);
+  const app = s.applications.find((a) => a.producerId === DEMO_PRODUCER);
+  const steps = [
+    { done: !!plot, en: "Pick a plot", ar: "اختر قطعة", href: "/producer/plot" },
+    { done: !!plot && plot.status !== "held", en: "Design the stall and send it", ar: "صمّم الجناح وأرسله", href: "/producer/stall" },
+    { done: plot?.status === "approved", en: "Organizer approves", ar: "يعتمد المنظّم", href: "/producer/stall" },
+    { done: plot?.status === "approved", en: "You appear on the visitors' live map", ar: "تظهر على خريطة الزوار", href: "/visit" },
+  ];
+  const next = steps.find((x) => !x.done);
+  return (
+    <div className="card mb-4 !p-4">
+      <div className="flex flex-wrap items-baseline justify-between gap-2">
+        <h2 className="font-semibold">{t("Festival stall", "جناح المهرجان")} {plot && <span className="chip ms-1"><bdi dir="ltr">{plot.code}</bdi> · {tr(s.zones.find((z) => z.id === plot.zoneId)!.name)}</span>}</h2>
+        {next && <Link className="text-sm font-semibold text-saffron" href={next.href}>{t(`Next: ${next.en} →`, `التالي: ${next.ar} ←`)}</Link>}
+      </div>
+      <ol className="mt-3 grid gap-2 text-sm sm:grid-cols-4">
+        {steps.map((x, i) => (
+          <li key={i} className={`border-t-2 pt-2 ${x.done ? "border-palm text-ink" : "border-dune text-ink/50"}`}>
+            <span className="num me-1 text-xs">{i + 1}</span>{t(x.en, x.ar)}
+          </li>
+        ))}
+      </ol>
+      {app?.status === "changes" && <p className="mt-2 text-sm text-saffron">{t("The organizer asked for changes", "طلب المنظّم تعديلات")}: “{app.note}”</p>}
     </div>
   );
 }

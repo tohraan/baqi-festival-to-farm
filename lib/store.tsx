@@ -1,7 +1,8 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { buildSeedLedger, producers as seedProducers, products as seedProducts, youth as seedYouth } from "./seed";
-import type { ImpactEvent, Lang, Origin, Phase, Producer, Product, Registry, TourBooking, Youth } from "./types";
+import type { Application, ImpactEvent, Lang, Origin, Phase, Plot, Producer, Product, Registry, Shift, TourBooking, Youth, Zone } from "./types";
+import { buildApplications, buildPlots, buildShifts, zones as seedZones } from "./venue";
 
 export type Persona = "producer" | "visitor" | "youth" | "organizer";
 
@@ -17,8 +18,16 @@ interface State {
   bookings: TourBooking[];
   follows: string[];
   stamps: string[];
+  zones: Zone[];
+  plots: Plot[];
+  applications: Application[];
+  shifts: Shift[];
+  acks: string[];
+  simT: number;
   toast: string | null;
 }
+
+const seedPlots = buildPlots();
 
 const initial = (): State => ({
   lang: "en",
@@ -32,10 +41,16 @@ const initial = (): State => ({
   bookings: [],
   follows: [],
   stamps: [],
+  zones: seedZones,
+  plots: seedPlots,
+  applications: buildApplications(seedPlots),
+  shifts: buildShifts(),
+  acks: [],
+  simT: 20 * 60 + 15,
   toast: null,
 });
 
-const KEY = "baqi-demo-v2";
+const KEY = "baqi-demo-v3";
 
 function useStoreImpl() {
   const [s, setS] = useState<State>(initial);

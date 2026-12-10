@@ -10,16 +10,17 @@ export default function Home() {
   const m = summarize(s.ledger);
   const steps = [
     { en: "The farm lists its produce by speaking Arabic into a phone. No forms.", ar: "تعرض المزرعة منتجاتها بالكلام بالعربية في الهاتف، بلا استمارات.", href: "/producer/onboard" },
-    { en: "A printed code sits on the stall the family already booked through the festival app.", ar: "رمز مطبوع على الجناح الذي حجزته العائلة عبر تطبيق المهرجان.", href: "/producer/qr" },
-    { en: "Visitors who scan it can order again in January, adopt a palm, or reserve July rutab.", ar: "من يمسحه يستطيع الطلب مجدداً في يناير، أو تبنّي نخلة، أو حجز رطب يوليو.", href: "/p/umm-saeed" },
-    { en: "Young people from the region meet train passengers at Liwa station and walk them to the farm.", ar: "شباب المنطقة يستقبلون ركاب القطار في محطة ليوا ويرافقونهم إلى المزرعة.", href: "/go" },
+    { en: "It picks a plot on the market plan and designs its stall in 3D, inside the plot's size and height limit. The organizer approves it.", ar: "تختار قطعة على مخطط السوق وتصمم جناحها ثلاثي الأبعاد ضمن مقاس القطعة وحد ارتفاعها، ويعتمده المنظّم.", href: "/producer/plot" },
+    { en: "Visitors see a live map of the market: which zones are quiet, how long the queues are, the way to a stall.", ar: "يرى الزوار خريطة حية للسوق: أي المناطق هادئة، وكم مدة الانتظار، والطريق إلى الجناح.", href: "/visit" },
+    { en: "A printed code on the stall lets them order again in January, adopt a palm, or reserve July rutab.", ar: "رمز مطبوع على الجناح يتيح لهم الطلب مجدداً في يناير، أو تبنّي نخلة، أو حجز رطب يوليو.", href: "/p/umm-saeed" },
+    { en: "Young people from the region take paid shifts at the market and meet train passengers at Liwa station.", ar: "يأخذ شباب المنطقة مناوبات مدفوعة في السوق ويستقبلون ركاب القطار في محطة ليوا.", href: "/youth" },
     { en: "Every sale and paid hour is written to a ledger, so the region can see who gained.", ar: "كل بيع وكل ساعة مدفوعة تُسجَّل، لترى المنطقة من استفاد.", href: "/impact" },
   ];
-  const personas: { id: Persona; href: string; name: string; role: string }[] = [
-    { id: "producer", href: "/producer/onboard", name: t("Umm Saeed", "أم سعيد"), role: t("runs a date farm in Liwa", "تدير مزرعة تمور في ليوا") },
-    { id: "visitor", href: "/p/umm-saeed", name: t("Noura", "نورة"), role: t("visits from Abu Dhabi", "تزور من أبوظبي") },
-    { id: "youth", href: "/youth", name: t("Hamad", "حمد"), role: t("19, hosts visitors from Madinat Zayed", "١٩ عاماً، يستضيف الزوار من مدينة زايد") },
-    { id: "organizer", href: "/impact", name: t("The region", "المنطقة"), role: t("reads the ledger", "تقرأ السجل") },
+  const roles: { id: Persona; href: string; who: string; en: string; ar: string; pages: string }[] = [
+    { id: "visitor", href: "/visit", who: t("Noura, visiting from Abu Dhabi", "نورة، تزور من أبوظبي"), en: "Visitor", ar: "الزائر", pages: t("Live map · stalls · train to farm · passport", "الخريطة الحية · الأجنحة · من القطار · الجواز") },
+    { id: "producer", href: "/producer", who: t("Umm Saeed, date farm in Liwa", "أم سعيد، مزرعة تمور في ليوا"), en: "Exhibitor", ar: "العارض", pages: t("Plot · stall design · products · QR · sales", "القطعة · تصميم الجناح · المنتجات · QR · المبيعات") },
+    { id: "youth", href: "/youth", who: t("Hamad, 19, Madinat Zayed", "حمد، ١٩، مدينة زايد"), en: "Youth crew", ar: "الشباب", pages: t("Market shifts · station hosting · earnings", "مناوبات السوق · الاستقبال · الدخل") },
+    { id: "organizer", href: "/admin", who: t("The market's operations team", "فريق تشغيل السوق"), en: "Organizer", ar: "المنظّم", pages: t("Live ops · layout · approvals · staffing · impact", "التشغيل · المخطط · الموافقات · التوظيف · الأثر") },
   ];
   return (
     <div className="space-y-20 pt-10">
@@ -30,12 +31,12 @@ export default function Home() {
             {t("Keep selling to festival visitors after they go home.", "استمر في البيع لزوار المهرجان بعد عودتهم إلى بيوتهم.")}
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
-            {t("A stall at Liwa meets thousands of buyers in three weeks, then loses all of them. Baqi gives each family farm a page those buyers can come back to, and pays local young people to bring them to the farm.",
-               "جناح في ليوا يلتقي آلاف المشترين في ثلاثة أسابيع ثم يفقدهم جميعاً. «باقي» يعطي كل مزرعة عائلية صفحة يعود إليها هؤلاء المشترون، ويدفع لشباب المنطقة ليرافقوهم إلى المزرعة.")}
+            {t("Markets and events are where Al Dhafra families earn most of their year. Baqi helps run the market while it is open, with a live map of the grounds, plots and stalls, and paid youth shifts. Then it keeps the stall selling after the festival closes.",
+               "الأسواق والفعاليات مصدر معظم دخل أسر الظفرة في العام. «باقي» يساعد في تشغيل السوق وهو مفتوح، بخريطة حية للأرض والقطع والأجنحة ومناوبات مدفوعة للشباب، ثم يُبقي الجناح يبيع بعد إغلاق المهرجان.")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/producer/onboard" className="btn">{t("Run the demo", "ابدأ العرض")}</Link>
-            <Link href="/impact" className="btn-ghost">{t("Open the ledger", "افتح السجل")}</Link>
+            <Link href="/visit" onClick={() => set({ persona: "visitor" })} className="btn">{t("Open the live map", "افتح الخريطة الحية")}</Link>
+            <Link href="/producer/plot" onClick={() => set({ persona: "producer" })} className="btn-ghost">{t("Book a plot as a farm", "احجز قطعة كمزرعة")}</Link>
           </div>
         </div>
         <aside className="self-end">
@@ -49,6 +50,23 @@ export default function Home() {
             ))}
           </ul>
         </aside>
+      </section>
+
+      <section>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h2 className="text-2xl font-semibold">{t("Four people, one market", "أربعة أشخاص، سوق واحد")}</h2>
+          <p className="text-sm text-ink/55">{t("Switch any time from “Viewing as” in the header.", "بدّل في أي وقت من «تعرض بصفتك» في الأعلى.")}</p>
+        </div>
+        <div className="mt-5 grid gap-px overflow-hidden rounded-md border border-dune bg-dune sm:grid-cols-2 lg:grid-cols-4">
+          {roles.map((r) => (
+            <Link key={r.id} href={r.href} onClick={() => set({ persona: r.id })} className="group flex flex-col bg-sand p-5 hover:bg-white">
+              <span className="text-sm text-saffron">{t(r.en, r.ar)}</span>
+              <span className="mt-1 font-semibold">{r.who}</span>
+              <span className="mt-3 flex-1 text-sm leading-relaxed text-ink/60">{r.pages}</span>
+              <span className="mt-4 text-sm font-semibold group-hover:text-saffron">{t("Open →", "افتح ←")}</span>
+            </Link>
+          ))}
+        </div>
       </section>
 
       <section className="grid gap-8 lg:grid-cols-[1fr_2fr]">
@@ -79,19 +97,6 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="grid gap-8 lg:grid-cols-[1fr_2fr]">
-        <h2 className="text-2xl font-semibold">{t("See it as", "شاهده بعين")}</h2>
-        <ul>
-          {personas.map((p) => (
-            <li key={p.id} className="rule">
-              <Link href={p.href} onClick={() => set({ persona: p.id })} className="group flex items-baseline justify-between gap-4 py-4">
-                <span><span className="font-semibold group-hover:text-saffron">{p.name}</span> <span className="text-ink/60">{p.role}</span></span>
-                <span className="text-sm text-ink/40 group-hover:text-saffron">{t("Open", "افتح")}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
     </div>
   );
 }
