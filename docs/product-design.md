@@ -20,6 +20,7 @@ Switching roles is a demo device: a "Viewing as" dropdown in the header. In a re
 
 ## App shell (all roles)
 - **Header:** logo (home), the role's own nav (below), demo date clock (14 Dec / 20 Jan / 18 Jul), language toggle, and a **"Viewing as" role dropdown** that lists the four roles with one-line descriptions.
+- **Inbox:** a tray button with an unread count for organizer, exhibitor and youth. Messages are written when one role acts on another (design sent, approved, changes asked, steward dispatched) and each links to the screen it is about. Visitors have no inbox.
 - **Mobile:** the role nav becomes a horizontal scroll strip under the header. Visitor and youth pages are designed phone-first; exhibitor is phone-first for onboarding and selling, and tablet/desktop for stall design; organizer is desktop-first.
 - **Labels:** every seed or simulated figure carries a small "demo figures" or "simulated" stamp.
 - **Language:** English is the default because judging is in English. Arabic is one tap away and fully right-to-left.

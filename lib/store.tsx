@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { buildSeedLedger, producers as seedProducers, products as seedProducts, youth as seedYouth } from "./seed";
-import type { Application, EventCfg, ImpactEvent, Lang, Origin, Phase, Plot, Producer, Product, Registry, Shift, TourBooking, Youth, Zone } from "./types";
+import type { Application, EventCfg, ImpactEvent, Msg, Lang, Origin, Phase, Plot, Producer, Product, Registry, Shift, TourBooking, Youth, Zone } from "./types";
 import { buildApplications, buildPlots, buildShifts, zones as seedZones } from "./venue";
 
 export type Persona = "producer" | "visitor" | "youth" | "organizer";
@@ -25,10 +25,24 @@ interface State {
   acks: string[];
   simT: number;
   event: EventCfg;
+  inbox: Msg[];
   toast: string | null;
 }
 
 const seedPlots = buildPlots();
+
+/** Build an inbox message. Call inside set() next to the change it reports. */
+export const msg = (to: string, en: string, ar: string, href: string, ref?: string): Msg =>
+  ({ ref, id: `m_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`, to, en, ar, href, at: new Date().toISOString(), read: false });
+
+// Seed: the organizer starts with one design waiting, so the inbox is not empty on first open.
+const seedInbox = (apps: Application[]): Msg[] =>
+  apps.filter((a) => a.status === "pending").map((a, i) => {
+    const pr = seedProducers.find((x) => x.id === a.producerId);
+    const code = seedPlots.find((x) => x.id === a.plotId)?.code ?? "";
+    return { id: `m_seed_${i}`, to: "organizer", en: `New stall design from ${pr?.name.en} for ${code}`, ar: `تصميم جناح جديد من ${pr?.name.ar} للقطعة ${code}`, href: "/admin/applications", ref: code, at: "2026-12-10T18:00:00.000Z", read: false };
+  });
+const seedApps = buildApplications(seedPlots);
 
 const initial = (): State => ({
   lang: "en",
@@ -44,7 +58,8 @@ const initial = (): State => ({
   stamps: [],
   zones: seedZones,
   plots: seedPlots,
-  applications: buildApplications(seedPlots),
+  applications: seedApps,
+  inbox: seedInbox(seedApps),
   shifts: buildShifts(),
   acks: [],
   simT: 20 * 60 + 15,

@@ -2,7 +2,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { useStore } from "@/lib/store";
+import { msg, useStore } from "@/lib/store";
 import { useSim } from "@/lib/useSim";
 import { ALERT_ON, LEVEL_LABEL, fmtTime, heat, level, occupancy, queueMinutes } from "@/lib/sim";
 import { SHIFT_ROLE } from "@/lib/venue";
@@ -33,6 +33,7 @@ export default function LiveOps() {
     set((p) => ({
       acks: [...p.acks, key],
       shifts: [...p.shifts, { id: `sh${Date.now()}`, zoneId: zid, role: "steward", day: "14 Dec", start: fmtTime(sim.t), end: fmtTime(sim.t + 120), hours: 2, rate: 35, youthId: y?.id, status: y ? "taken" : "open" }],
+      inbox: y ? [...p.inbox, msg(y.id, `Urgent: steward shift in ${s.zones.find((z) => z.id === zid)!.name.en}, ${fmtTime(sim.t)} for 2 h`, `عاجل: مناوبة تنظيم في ${s.zones.find((z) => z.id === zid)!.name.ar}، ${fmtTime(sim.t)} لساعتين`, "/youth")] : p.inbox,
       toast: y ? t(`${y.name.en} sent to ${s.zones.find((z) => z.id === zid)!.name.en}`, `أُرسل ${y.name.ar} إلى ${s.zones.find((z) => z.id === zid)!.name.ar}`) : t("No free youth: urgent shift posted", "لا يوجد شاب متاح: نُشرت مناوبة عاجلة"),
     }));
   };

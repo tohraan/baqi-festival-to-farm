@@ -158,3 +158,16 @@ export interface EventCfg {
   youthRate: number;
   setupDone: boolean;
 }
+
+/** In-app message between roles. `to` is a producer id, a youth id, or "organizer". */
+export interface Msg {
+  id: string;
+  to: string;
+  en: string;
+  ar: string;
+  href: string;
+  at: string;
+  read: boolean;
+  ref?: string; // what it is about, e.g. a plot code
+
+}

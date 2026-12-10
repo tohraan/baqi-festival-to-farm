@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import { useState } from "react";
-import { useStore } from "@/lib/store";
+import { msg, useStore } from "@/lib/store";
 import { checkDesign } from "@/lib/venue";
 import { PageTitle } from "@/components/ui";
 
@@ -26,6 +26,10 @@ export default function Applications() {
     set((p) => ({
       applications: p.applications.map((a) => (a.id === app.id ? { ...a, status, note: status === "changes" ? note : undefined } : a)),
       plots: p.plots.map((x) => (x.id === plot.id ? { ...x, status: status === "approved" ? "approved" : "held", design: app.design, producerId: app.producerId } : x)),
+      inbox: [...p.inbox.map((m) => (m.to === "organizer" && m.ref === plot.code ? { ...m, read: true } : m)),
+        status === "approved"
+          ? msg(app.producerId, `Approved: your stall on ${plot.code} is on the visitors' live map`, `تم الاعتماد: جناحك في ${plot.code} على خريطة الزوار`, `/visit?plot=${plot.code}`)
+          : msg(app.producerId, `Changes asked on ${plot.code}: "${note}"`, `طُلبت تعديلات على ${plot.code}: «${note}»`, "/producer/stall")],
       toast: status === "approved" ? t("Approved. The stall now shows on the visitor map.", "تم الاعتماد. يظهر الجناح الآن على خريطة الزوار.") : t("Sent back with your note", "أُعيد مع ملاحظتك"),
     }));
     setNote("");

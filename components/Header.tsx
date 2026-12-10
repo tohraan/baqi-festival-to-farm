@@ -4,6 +4,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/lib/store";
 import { ROLES, roleForPath } from "@/lib/roles";
+import { DEMO_PRODUCER } from "@/lib/seed";
 import { Logo } from "./Logo";
 import type { Phase } from "@/lib/types";
 
@@ -56,6 +57,59 @@ function RoleMenu() {
   );
 }
 
+/** Messages for the role being viewed: approvals to exhibitors, new designs to the organizer, urgent shifts to youth. */
+function Inbox() {
+  const { s, set, t } = useStore();
+  const path = usePathname();
+  const router = useRouter();
+  const [open, setOpen] = useState(false);
+  const box = useRef<HTMLDivElement>(null);
+  const role = roleForPath(path) ?? s.persona;
+  const to = role === "producer" ? DEMO_PRODUCER : role === "organizer" ? "organizer" : role === "youth" ? s.youth[0]?.id : null;
+  useEffect(() => {
+    const close = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false); };
+    document.addEventListener("mousedown", close);
+    return () => document.removeEventListener("mousedown", close);
+  }, []);
+  if (!to) return null;
+  const mine = s.inbox.filter((m) => m.to === to).sort((a, b) => b.at.localeCompare(a.at));
+  const unread = mine.filter((m) => !m.read).length;
+  const markRead = (ids: string[]) => set((p) => ({ inbox: p.inbox.map((m) => (ids.includes(m.id) ? { ...m, read: true } : m)) }));
+  return (
+    <div ref={box} className="relative">
+      <button onClick={() => setOpen(!open)} aria-haspopup="dialog" aria-expanded={open}
+        aria-label={t(`Inbox, ${unread} unread`, `الوارد، ${unread} غير مقروء`)}
+        className="relative grid h-8 w-8 place-items-center rounded-md border border-dune bg-white hover:border-ink">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden><path d="M2 9.5V13h12V9.5M2 9.5 4 3h8l2 6.5M2 9.5h3.5l1 1.5h3l1-1.5H14" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" /></svg>
+        {unread > 0 && <span className="num absolute -end-1.5 -top-1.5 grid h-4 min-w-4 place-items-center rounded-full bg-saffron px-1 text-[10px] font-semibold text-white">{unread}</span>}
+      </button>
+      {open && (
+        <div role="dialog" aria-label={t("Inbox", "الوارد")} className="fixed inset-x-3 top-14 z-50 rounded-md border border-dune bg-sand p-1 sm:absolute sm:inset-x-auto sm:end-0 sm:top-full sm:mt-2 sm:w-80">
+          <div className="flex items-center justify-between px-3 py-2">
+            <span className="text-sm font-semibold">{t("Inbox", "الوارد")}</span>
+            {unread > 0 && <button className="text-xs text-ink/60 underline" onClick={() => markRead(mine.map((m) => m.id))}>{t("Mark all read", "تعليم الكل كمقروء")}</button>}
+          </div>
+          {mine.length === 0 ? (
+            <p className="px-3 pb-3 text-sm text-ink/60">{t("Nothing yet. Updates from the other roles land here.", "لا شيء بعد. تصل هنا التحديثات من الأدوار الأخرى.")}</p>
+          ) : (
+            <ul className="max-h-80 overflow-y-auto">
+              {mine.map((m) => (
+                <li key={m.id}>
+                  <button onClick={() => { markRead([m.id]); setOpen(false); router.push(m.href); }}
+                    className={`flex w-full gap-2 rounded px-3 py-2.5 text-start text-sm hover:bg-white ${m.read ? "text-ink/60" : ""}`}>
+                    <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${m.read ? "" : "bg-saffron"}`} />
+                    <span className="leading-snug">{t(m.en, m.ar)}</span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function Header() {
   const { s, set, t } = useStore();
   const path = usePathname();
@@ -94,6 +148,7 @@ export function Header() {
               ))}
             </div>
           </div>
+          {!isLanding && <Inbox />}
           <RoleMenu />
           <button onClick={() => set({ lang: s.lang === "en" ? "ar" : "en" })} className="text-sm font-semibold text-ink/70 hover:text-ink">
             {s.lang === "en" ? "عربي" : "EN"}

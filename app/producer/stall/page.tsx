@@ -1,7 +1,7 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useStore } from "@/lib/store";
+import { msg, useStore } from "@/lib/store";
 import { DEMO_PRODUCER } from "@/lib/seed";
 import { checkDesign } from "@/lib/venue";
 import { PageTitle } from "@/components/ui";
@@ -34,6 +34,7 @@ export default function StallDesigner() {
   const submit = () => set((p) => ({
     plots: p.plots.map((x) => (x.id === plot.id ? { ...x, status: "pending" } : x)),
     applications: [...p.applications.filter((a) => a.producerId !== DEMO_PRODUCER), { id: `ap_${Date.now()}`, producerId: DEMO_PRODUCER, plotId: plot.id, design: d, status: "pending", at: new Date().toISOString() }],
+    inbox: [...p.inbox, msg("organizer", `New stall design from ${p.producers.find((x) => x.id === DEMO_PRODUCER)!.name.en} for ${plot.code}`, `تصميم جناح جديد من ${p.producers.find((x) => x.id === DEMO_PRODUCER)!.name.ar} للقطعة ${plot.code}`, "/admin/applications", plot.code)],
     toast: t("Sent to the organizer for approval", "أُرسل إلى المنظّم للاعتماد"),
   }));
   const slider = (k: "w" | "d" | "h", label: string, min: number, max: number) => (
