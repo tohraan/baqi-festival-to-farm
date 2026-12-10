@@ -3,11 +3,11 @@ import { fmtTime, heat, occupancy } from "@/lib/sim";
 import type { Zone } from "@/lib/types";
 
 /** Simulated crowd for one zone across a festival evening (16:00–24:00), with a "now" marker. */
-export function CrowdCurve({ zone, now, onPick, label = "Quietest 17:00–22:00" }: { zone: Zone; now: number; onPick?: (t: number) => void; label?: string }) {
+export function CrowdCurve({ zone, now, onPick, label = "Quietest 17:00–22:00", peak = false }: { zone: Zone; now: number; onPick?: (t: number) => void; label?: string; peak?: boolean }) {
   const pts = Array.from({ length: 33 }, (_, i) => 16 * 60 + i * 15).map((t) => ({ t, r: occupancy(zone, t).ratio }));
-  // Quietest hour-long window between 17:00 and 23:00.
+  // Quietest (or busiest, with peak) 15-minute slot between 17:00 and 22:00.
   let best = pts[4];
-  for (const p of pts) if (p.t >= 17 * 60 && p.t <= 22 * 60 && p.r < best.r) best = p;
+  for (const p of pts) if (p.t >= 17 * 60 && p.t <= 22 * 60 && (peak ? p.r > best.r : p.r < best.r)) best = p;
   const W = 300, H = 70, bw = W / pts.length;
   return (
     <div>

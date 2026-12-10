@@ -1,4 +1,5 @@
 "use client";
+import { CrowdCurve } from "@/components/CrowdCurve";
 import Link from "next/link";
 import { useStore } from "@/lib/store";
 import { DEMO_PRODUCER } from "@/lib/seed";
@@ -105,6 +106,28 @@ function PlotStatus() {
           </li>
         ))}
       </ol>
+      {plot && (() => {
+        const zone = s.zones.find((z) => z.id === plot.zoneId)!;
+        const sales = s.ledger.filter((e) => e.producerId === DEMO_PRODUCER && e.type === "order" && e.phase === "festival").reduce((a, e) => a + e.amount, 0);
+        const cover = plot.fee ? sales / plot.fee : 0;
+        return (
+          <div className="mt-4 grid gap-5 border-t border-ink/10 pt-4 sm:grid-cols-2">
+            <div>
+              <div className="mb-1 text-sm font-medium">{t(`Footfall in ${zone.name.en} tonight`, `الحركة في ${zone.name.ar} الليلة`)} <span className="seed ms-1">{t("simulated", "محاكاة")}</span></div>
+              <CrowdCurve zone={zone} now={s.simT} peak label={t("Busiest 17:00–22:00, staff up then", "الذروة ١٧:٠٠–٢٢:٠٠، زد العاملين حينها")} />
+            </div>
+            <div>
+              <div className="mb-2 text-sm font-medium">{t("Plot fee against festival sales", "رسوم القطعة مقابل مبيعات المهرجان")}</div>
+              <div className="flex justify-between text-sm"><span className="text-ink/60">{t("Fee", "الرسوم")}</span><span className="num">{aed(plot.fee)}</span></div>
+              <div className="flex justify-between text-sm"><span className="text-ink/60">{t("Festival sales so far", "مبيعات المهرجان حتى الآن")}</span><span className="num">{aed(sales)}</span></div>
+              <div className="mt-2 h-2 bg-sand" role="img" aria-label={`${Math.round(cover * 100)}%`}><div className={`h-2 ${cover >= 1 ? "bg-palm" : "bg-henna"}`} style={{ width: `${Math.min(100, cover * 100)}%` }} /></div>
+              <p className="mt-1 text-xs text-ink/60">{cover >= 1
+                ? t(`Fee covered ${cover.toFixed(1)} times. Everything after the festival is on top.`, `غُطيت الرسوم ${cover.toFixed(1)} مرة. كل ما بعد المهرجان إضافة.`)
+                : t(`${Math.round(cover * 100)}% of the fee covered so far.`, `غُطي ${Math.round(cover * 100)}% من الرسوم حتى الآن.`)}</p>
+            </div>
+          </div>
+        );
+      })()}
       {app?.status === "changes" && <p className="mt-2 text-sm text-saffron">{t("The organizer asked for changes", "طلب المنظّم تعديلات")}: “{app.note}”</p>}
     </div>
   );
