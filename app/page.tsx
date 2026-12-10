@@ -55,7 +55,7 @@ export default function Home() {
       <section>
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-2xl font-semibold">{t("Four people, one market", "أربعة أشخاص، سوق واحد")}</h2>
-          <p className="text-sm text-ink/55">{t("Switch any time from “Viewing as” in the header.", "بدّل في أي وقت من «تعرض بصفتك» في الأعلى.")}</p>
+          <p className="text-sm text-ink/55">{t("Switch any time from “Viewing as” in the header.", "بدّل في أي وقت من «تعرض بصفتك» في الأعلى.")} <Link href="/how" className="text-saffron underline">{t("See all four journeys", "شاهد الرحلات الأربع")}</Link></p>
         </div>
         <div className="mt-5 grid gap-px overflow-hidden rounded-md border border-dune bg-dune sm:grid-cols-2 lg:grid-cols-4">
           {roles.map((r) => (

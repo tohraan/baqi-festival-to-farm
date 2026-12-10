@@ -164,7 +164,8 @@ export default function Onboard() {
           <h2 className="mt-2 text-2xl font-semibold text-date">{t("Your page is live", "صفحتك منشورة")}</h2>
           <p className="mt-1 text-date/70">{t("Print the QR for your festival stall. Buyers who scan it can order again after they leave.", "اطبع الرمز لجناحك. من يمسحه يستطيع الطلب مرة أخرى بعد المغادرة.")}</p>
           <div className="mt-5 flex flex-wrap justify-center gap-2">
-            <Link className="btn" href="/producer/qr">{t("Print the stall code", "اطبع رمز الجناح")}</Link>
+            <Link className="btn" href="/producer/plot">{t("Next: choose your festival plot", "التالي: اختر قطعتك في المهرجان")}</Link>
+            <Link className="btn-ghost" href="/producer/qr">{t("Print the stall code", "اطبع رمز الجناح")}</Link>
             <Link className="btn-ghost" href="/p/umm-saeed">{t("View my page", "اعرض صفحتي")}</Link>
           </div>
         </div>
