@@ -39,6 +39,30 @@ export default function Impact() {
         <Kpi v={Object.values(m.stampsBySite).reduce((a, b) => a + b, 0).toLocaleString()} l={t("M8 · passport stamps", "أختام الجواز")} />
       </div>
 
+      {(() => {
+        const trading = s.plots.filter((p) => p.status === "approved" || p.status === "occupied");
+        const inReview = s.plots.filter((p) => p.status === "pending" || p.status === "held").length;
+        const fees = trading.reduce((a, p) => a + p.fee, 0);
+        const done = s.shifts.filter((x) => x.status === "done");
+        const hours = done.reduce((a, x) => a + x.hours, 0);
+        return (
+          <div className="card mt-6">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h2 className="text-xl font-semibold">{t("The market itself", "السوق نفسه")}</h2>
+              <span className="text-sm text-ink/60">{t(s.event.nameEn, s.event.nameAr)}</span>
+            </div>
+            <div className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-5">
+              <Kpi v={`${trading.length}/${s.plots.length}`} l={t("plots trading", "قطع تعمل")} />
+              <Kpi v={String(inReview)} l={t("plots held or in review", "قطع محجوزة أو قيد المراجعة")} />
+              <Kpi v={aed(fees)} l={t("plot fees committed", "رسوم القطع الملتزم بها")} />
+              <Kpi v={`${hours} h`} l={t(`youth shifts worked, ${aed(done.reduce((a, x) => a + x.hours * x.rate, 0))}`, `ساعات ورديات الشباب، ${aed(done.reduce((a, x) => a + x.hours * x.rate, 0))}`)} />
+              <Kpi v={String(s.acks.length)} l={t("crowd alerts handled", "تنبيهات حشود عولجت")} />
+            </div>
+            <p className="mt-3 text-xs text-ink/50">{t("Plot fees go to the organizer and are not counted as money kept by producers above.", "رسوم القطع تذهب للمنظّم ولا تُحتسب ضمن ما بقي للمنتجين أعلاه.")}</p>
+          </div>
+        );
+      })()}
+
       <div className="mt-6 grid gap-4 lg:grid-cols-[1.5fr_1fr]">
         <div className="card">
           <h2 className="text-xl font-semibold">{t("Income by season phase", "الدخل حسب مرحلة الموسم")}</h2>
