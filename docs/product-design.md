@@ -72,7 +72,9 @@ Switching roles is a demo device: a "Viewing as" dropdown in the header. In a re
 
 ## 4. Organizer (admin)
 
-**Nav:** Live ops · Layout · Applications · Staffing · Impact
+**Nav:** Live ops · Layout · Applications · Staffing · Impact · Setup
+
+**Onboarding (first run):** `/admin/setup`, four steps: (1) event name in English and Arabic, first and last night, gate hours; (2) grounds: capacity per zone, and fee and power for plots nobody has taken yet, on the plan view; (3) exhibitor rules: application deadline, what exhibitors must declare (licence, food permit, extinguisher), youth crew hourly rate; (4) review with a check (end after start, applications close before opening) and "Save and open bookings". Booked plots keep their terms. Live ops shows the event name, dates and hours with a link back to settings.
 
 | Page | Route | What it shows | Key actions |
 |---|---|---|---|
@@ -80,7 +82,8 @@ Switching roles is a demo device: a "Viewing as" dropdown in the header. In a re
 | Layout | `/admin/layout` | Top-down plan editor: zones as coloured areas, plots as rectangles. Selecting a plot shows its size, fee, max height and status. | Add plot, move it (drag on the grid), resize it, set fee and max height, delete it. Each zone has a capacity. 3D preview. |
 | Applications | `/admin/applications` | Queue of exhibitor stall designs: plot, 3D preview, the rules check, the exhibitor's licence checklist. | Approve, or ask for changes with a note. |
 | Staffing | `/admin/staffing` | Shifts by zone and hour, filled vs open, cost. | Post a shift, cancel it. |
-| Impact | `/impact` | Already built (the ledger). | Export. |
+| Impact | `/impact` | The ledger, plus "The market itself": plots trading, plots in review, fees committed, youth shift hours and pay, alerts handled. Fees go to the organizer and are kept apart from producer income. | Export. |
+| Setup | `/admin/setup` | The onboarding wizard above, reopenable at any time. | Edit and save. |
 
 **In the background:** the simulator raises an alert when a zone passes 85% of capacity and clears it below 70%. Shift fills and check-outs write youth_hours rows to the ledger. Approvals change plot status, which the twin shows at once.
 

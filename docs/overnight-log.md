@@ -20,7 +20,9 @@ Spec: docs/product-design.md. Rules: docs/tatweer-guidelines.md.
 - 00:05 · fba6bf4 · drei Html labels → canvas sprites (fixed React unmount errors), aspect-aware twin camera for phones, seed versioning, bilingual footer. Mobile (390 px) and Arabic RTL checked on /visit, /admin, /producer/stall, /youth.
 - 00:15 · cdb1c32 · /how journeys page (4 roles × steps × background jobs), onboarding → plot booking link, docs/proof.md (Milestone 3 test kit).
 
-## Backlog for the next iterations
+- 01:30 · d9dcfa9 → d035961 · backlog cleared: visitor "best time for this zone" curve (tap a bar to jump the sim), organizer /admin/setup wizard (event, grounds, exhibitor rules, review) wired to live ops and staffing rate, exhibitor home shows zone footfall peak and plot fee vs festival sales, Impact gets market-side metrics, focus rings + reduced motion + DPR 1.5 cap, fixed undefined `henna` classes (theme token is `saffron`). All checked in Chrome.
+
+## Backlog (done in the 01:30 iteration, kept for the record)
 1. Organizer onboarding: /admin/setup wizard (event name and dates, grounds template, zone capacities) so the admin has a first-run flow.
 2. Visitor "best time to come": per-zone crowd curve for the evening (from lib/sim) on /visit.
 3. Exhibitor dashboard: my zone's footfall across the evening, and plot fee vs sales.
