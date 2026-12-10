@@ -30,21 +30,22 @@ export default function Stalls() {
           const z = plot ? s.zones.find((x) => x.id === plot.zoneId) : undefined;
           const r = plot ? sim.ratios[plot.zoneId] : 0;
           return (
-            <Link key={p.id} href={`/p/${p.slug}`} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-4 hover:bg-white/60">
+            <div key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-1 py-4">
               <span className="h-10 w-1.5 rounded-sm" style={{ background: p.color }} />
-              <div className="min-w-0 flex-1">
+              <Link href={`/p/${p.slug}`} className="min-w-0 flex-1 hover:underline">
                 <div className="font-semibold">{tr(p.name)}</div>
                 <div className="text-sm text-ink/60">{tr(p.village)} · {t(...CAT_L[p.category])}</div>
-              </div>
+              </Link>
               {plot && z ? (
                 <div className="flex items-center gap-2 text-sm">
                   <span className="h-3 w-3 rounded-sm" style={{ background: heat(r) }} />
                   <span className="text-ink/70">{tr(z.name)}</span>
                   <span className="chip"><bdi dir="ltr">{plot.code}</bdi></span>
                   <span className="text-xs text-ink/50">{tr(LEVEL_LABEL[level(r)])}</span>
+                  <Link href={`/visit?plot=${plot.code}`} className="font-semibold text-saffron">{t("On the map", "على الخريطة")}</Link>
                 </div>
               ) : <span className="text-xs text-ink/50">{t("Online only this season", "عبر الإنترنت فقط هذا الموسم")}</span>}
-            </Link>
+            </div>
           );
         })}
       </div>

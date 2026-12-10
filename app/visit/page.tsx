@@ -1,7 +1,8 @@
 "use client";
 import dynamic from "next/dynamic";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useStore } from "@/lib/store";
 import { useSim } from "@/lib/useSim";
 import { LEVEL_LABEL, heat, level, queueMinutes } from "@/lib/sim";
@@ -13,8 +14,9 @@ import { CrowdCurve } from "@/components/CrowdCurve";
 const Twin3D = dynamic(() => import("@/components/Twin3D"), { ssr: false, loading: () => <div className="grid h-[520px] place-items-center rounded-md border border-dune text-sm text-ink/50">Loading the 3D map…</div> });
 
 export default function VisitMap() {
-  const { s, t, tr } = useStore();
+  const { s, set, t, tr } = useStore();
   const sim = useSim(s.zones);
+  const q = useSearchParams();
   const [view, setView] = useState<"3d" | "plan">("3d");
   const [zoneId, setZoneId] = useState<string | null>(null);
   const [plotId, setPlotId] = useState<string | null>(null);
@@ -28,6 +30,23 @@ export default function VisitMap() {
   const zone = s.zones.find((z) => z.id === (zoneId ?? plot?.zoneId)) ?? null;
 
   const pick = (id: string) => { setPlotId(id); setRouting(false); const p = s.plots.find((x) => x.id === id); if (p) setZoneId(p.zoneId); };
+
+  // Shared links: /visit?plot=D-1-2 opens the stall with the route drawn.
+  const linked = q.get("plot");
+  useEffect(() => {
+    const p = linked && s.plots.find((x) => x.code === linked.toUpperCase());
+    if (!p) return;
+    setPlotId(p.id); setZoneId(p.zoneId); setRouting(true);
+  }, [linked, s.plots]);
+
+  const share = async (code: string, name: string) => {
+    const url = `${location.origin}/visit?plot=${code}`;
+    const text = t(`${name} at the festival market, stall ${code}`, `${name} في سوق المهرجان، جناح ${code}`);
+    try {
+      if (navigator.share) await navigator.share({ title: name, text, url });
+      else { await navigator.clipboard.writeText(url); set({ toast: t("Link copied", "نُسخ الرابط") }); }
+    } catch { /* closed the share sheet */ }
+  };
   const common = {
     zones: s.zones, plots: s.plots, ratios: sim.ratios, selectedPlot: plotId, selectedZone: zoneId,
     route: route?.pts ?? null, onPlot: pick, onZone: (id: string) => { setZoneId(id); setPlotId(null); setRouting(false); }, labels,
@@ -87,6 +106,7 @@ export default function VisitMap() {
                 <div className="mt-3 flex flex-wrap gap-2">
                   <button className="btn !py-2" onClick={() => setRouting(true)}>{t("Route me", "خذني إليه")}</button>
                   <Link className="btn-ghost !py-2" href={`/p/${producer.slug}`}>{t("Stall page", "صفحة الجناح")}</Link>
+                  <button className="btn-ghost !py-2" onClick={() => share(plot.code, tr(producer.name))}>{t("Share", "شارك")}</button>
                 </div>
               )}
               {route && (
