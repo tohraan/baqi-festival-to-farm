@@ -120,7 +120,7 @@ function PlotStatus() {
               <div className="mb-2 text-sm font-medium">{t("Plot fee against festival sales", "رسوم القطعة مقابل مبيعات المهرجان")}</div>
               <div className="flex justify-between text-sm"><span className="text-ink/60">{t("Fee", "الرسوم")}</span><span className="num">{aed(plot.fee)}</span></div>
               <div className="flex justify-between text-sm"><span className="text-ink/60">{t("Festival sales so far", "مبيعات المهرجان حتى الآن")}</span><span className="num">{aed(sales)}</span></div>
-              <div className="mt-2 h-2 bg-sand" role="img" aria-label={`${Math.round(cover * 100)}%`}><div className={`h-2 ${cover >= 1 ? "bg-palm" : "bg-henna"}`} style={{ width: `${Math.min(100, cover * 100)}%` }} /></div>
+              <div className="mt-2 h-2 bg-sand" role="img" aria-label={`${Math.round(cover * 100)}%`}><div className={`h-2 ${cover >= 1 ? "bg-palm" : "bg-saffron"}`} style={{ width: `${Math.min(100, cover * 100)}%` }} /></div>
               <p className="mt-1 text-xs text-ink/60">{cover >= 1
                 ? t(`Fee covered ${cover.toFixed(1)} times. Everything after the festival is on top.`, `غُطيت الرسوم ${cover.toFixed(1)} مرة. كل ما بعد المهرجان إضافة.`)
                 : t(`${Math.round(cover * 100)}% of the fee covered so far.`, `غُطي ${Math.round(cover * 100)}% من الرسوم حتى الآن.`)}</p>

@@ -66,7 +66,7 @@ export default function Setup() {
       <ol className="mb-6 grid grid-cols-4 gap-2 text-sm">
         {STEPS.map((x, i) => (
           <li key={x.en}>
-            <button onClick={() => setStep(i)} className={`w-full border-t-2 pt-2 text-start ${i === step ? "border-henna font-semibold" : i < step ? "border-ink" : "border-ink/15 text-ink/50"}`} aria-current={i === step ? "step" : undefined}>
+            <button onClick={() => setStep(i)} className={`w-full border-t-2 pt-2 text-start ${i === step ? "border-saffron font-semibold" : i < step ? "border-ink" : "border-ink/15 text-ink/50"}`} aria-current={i === step ? "step" : undefined}>
               <span className="num me-1">{i + 1}</span>{tr(x)}
             </button>
           </li>
@@ -96,7 +96,7 @@ export default function Setup() {
               {zones.map((z) => {
                 const r = rules[z.id];
                 return (
-                  <div key={z.id} className={`rule !py-2 ${zSel === z.id ? "bg-henna/5" : ""}`} onMouseEnter={() => setZSel(z.id)}>
+                  <div key={z.id} className={`rule !py-2 ${zSel === z.id ? "bg-saffron/5" : ""}`} onMouseEnter={() => setZSel(z.id)}>
                     <div className="flex items-center justify-between gap-2">
                       <span className="font-medium">{tr(z.name)}</span>
                       <label className="flex shrink-0 items-center gap-1 text-xs text-ink/60">{t("people", "شخص")}
@@ -157,7 +157,7 @@ export default function Setup() {
               ))}
             </dl>
             {problems.length > 0 && (
-              <ul className="mt-4 space-y-1 text-sm text-henna">{problems.map((p) => <li key={p}>{p}</li>)}</ul>
+              <ul className="mt-4 space-y-1 text-sm text-saffron">{problems.map((p) => <li key={p}>{p}</li>)}</ul>
             )}
           </div>
         )}

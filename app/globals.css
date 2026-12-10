@@ -55,3 +55,13 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 
 .no-scrollbar { scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Keyboard focus: visible everywhere, henna like the only accent. */
+:focus-visible {
+  outline: 2px solid #a8411d;
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
+.no-scrollbar :focus-visible { outline-offset: -2px; }

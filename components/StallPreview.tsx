@@ -10,7 +10,7 @@ export default function StallPreview({ plot, design, sign, autoRotate = true, he
   const env = over ? "#a8411d" : "#1e1913";
   return (
     <div style={{ height }} className="w-full overflow-hidden rounded-md border border-dune bg-[#efe8da]">
-      <Canvas shadows camera={{ position: [plot.w * 1.3, plot.maxH * 2.1, plot.d * 2.7], fov: 40 }} dpr={[1, 2]}>
+      <Canvas shadows camera={{ position: [plot.w * 1.3, plot.maxH * 2.1, plot.d * 2.7], fov: 40 }} dpr={[1, 1.5]}>
         <color attach="background" args={["#efe8da"]} />
         <hemisphereLight args={["#fff8ea", "#c4a77c", 1.0]} />
         <directionalLight position={[6, 10, 5]} intensity={1.5} castShadow shadow-mapSize={[1024, 1024]} />
@@ -30,7 +30,7 @@ export default function StallPreview({ plot, design, sign, autoRotate = true, he
         ))}
         <MiniStall d={design} x={0} z={0} sign={sign ?? design.signAr} />
         <Label3D text={`max ${plot.maxH} m`} position={[plot.w / 2, plot.maxH + 0.3, -plot.d / 2]} height={0.4} fg={env} />
-        <OrbitControls makeDefault enablePan={false} minDistance={5} maxDistance={30} maxPolarAngle={1.45} autoRotate={autoRotate} autoRotateSpeed={0.5} target={[0, 1.2, 0]} />
+        <OrbitControls makeDefault enablePan={false} minDistance={5} maxDistance={30} maxPolarAngle={1.45} autoRotate={autoRotate && !(typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches)} autoRotateSpeed={0.5} target={[0, 1.2, 0]} />
       </Canvas>
     </div>
   );

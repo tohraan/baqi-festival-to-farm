@@ -144,10 +144,11 @@ function People({ zones, ratios }: { zones: Zone[]; ratios: Record<string, numbe
     return out.slice(0, MAX);
   }, [zones]);
   const dummy = useMemo(() => new THREE.Object3D(), []);
+  const still = useMemo(() => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches, []);
   useFrame(({ clock }) => {
     const m = ref.current;
     if (!m) return;
-    const t = clock.elapsedTime;
+    const t = still ? 0 : clock.elapsedTime; // reduced motion: people stand still, density still shows
     let k = 0;
     for (const p of walkers) {
       if (p.slot > (ratios[p.zone] ?? 0)) continue;
@@ -283,7 +284,7 @@ function Fit() {
 export default function Twin3D(props: TwinProps) {
   return (
     <div style={{ height: props.height ?? 520 }} className="w-full overflow-hidden rounded-md border border-dune bg-[#efe8da]">
-      <Canvas shadows camera={{ position: [0, 100, 92], fov: 38 }} dpr={[1, 2]}>
+      <Canvas shadows camera={{ position: [0, 100, 92], fov: 38 }} dpr={[1, 1.5]}>
         <color attach="background" args={["#efe8da"]} />
         <hemisphereLight args={["#fff8ea", "#c4a77c", 1.0]} />
         <directionalLight position={[60, 90, 40]} intensity={1.5} castShadow shadow-mapSize={[2048, 2048]}
