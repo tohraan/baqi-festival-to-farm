@@ -51,6 +51,7 @@ const initial = (): State => ({
 });
 
 const KEY = "baqi-demo-v3";
+const SEED_V = 2; // bump when lib/venue.ts seed changes
 
 function useStoreImpl() {
   const [s, setS] = useState<State>(initial);
@@ -59,7 +60,12 @@ function useStoreImpl() {
   useEffect(() => {
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) setS({ ...initial(), ...JSON.parse(raw), toast: null });
+      if (raw) {
+        const saved = JSON.parse(raw);
+        // When the venue seed changes, drop the saved venue so everyone sees the new layout.
+        if (saved.seedV !== SEED_V) for (const k of ["zones", "plots", "applications", "shifts", "acks"]) delete saved[k];
+        setS({ ...initial(), ...saved, toast: null });
+      }
     } catch {}
     setReady(true);
   }, []);
@@ -68,7 +74,7 @@ function useStoreImpl() {
     if (!ready) return;
     const { toast, ...rest } = s;
     void toast;
-    localStorage.setItem(KEY, JSON.stringify(rest));
+    localStorage.setItem(KEY, JSON.stringify({ ...rest, seedV: SEED_V }));
     document.documentElement.lang = s.lang;
     document.documentElement.dir = s.lang === "ar" ? "rtl" : "ltr";
   }, [s, ready]);

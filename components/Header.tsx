@@ -66,7 +66,7 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
         <Link href="/"><Logo /></Link>
         {!isLanding && (
-          <nav className="order-3 -mx-1 flex w-full gap-4 overflow-x-auto px-1 text-sm sm:order-none sm:w-auto">
+          <nav className="no-scrollbar order-3 -mx-1 flex w-full gap-4 overflow-x-auto px-1 text-sm sm:order-none sm:w-auto">
             {role.nav.map((l) => {
               const on = l.exact ? path === l.match : path.startsWith(l.match);
               return (

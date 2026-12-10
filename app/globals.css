@@ -52,3 +52,6 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 .pulse { animation: ring 1.4s infinite }
 
 @media print { header, footer, .print\:hidden { display: none !important } }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }

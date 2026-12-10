@@ -1,7 +1,7 @@
 "use client";
 // Digital twin of the (illustrative) market grounds. Crowd numbers come from lib/sim.ts: SIMULATED.
 import { Canvas, useFrame, type ThreeEvent } from "@react-three/fiber";
-import { Html, Line, OrbitControls } from "@react-three/drei";
+import { Line, OrbitControls } from "@react-three/drei";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import { AMENITIES, GROUND, SPINE_Y } from "@/lib/venue";
@@ -26,6 +26,35 @@ export interface TwinProps {
   labels?: Record<string, string>; // zone id → label
   people?: boolean;
   height?: number | string;
+}
+
+/** Text on a camera-facing sprite, drawn to a canvas (Arabic shaped by the browser). */
+export function Label3D({ text, position, height = 2.2, fg = "#1e1913", bg = "rgba(245,241,232,0.94)", border = "#d6cab3" }: { text: string; position: [number, number, number]; height?: number; fg?: string; bg?: string; border?: string }) {
+  const { tex, aspect } = useMemo(() => {
+    if (typeof document === "undefined") return { tex: null, aspect: 4 };
+    const fam = getComputedStyle(document.body).fontFamily || "sans-serif";
+    const c = document.createElement("canvas");
+    const g = c.getContext("2d")!;
+    const font = `600 56px ${fam}`;
+    g.font = font;
+    const w = Math.ceil(g.measureText(text).width) + 48;
+    c.width = w; c.height = 88;
+    g.font = font;
+    g.fillStyle = bg; g.fillRect(0, 0, w, 88);
+    g.strokeStyle = border; g.lineWidth = 3; g.strokeRect(1.5, 1.5, w - 3, 85);
+    g.fillStyle = fg; g.textAlign = "center"; g.textBaseline = "middle";
+    g.direction = /[\u0600-\u06FF]/.test(text) ? "rtl" : "ltr";
+    g.fillText(text, w / 2, 46);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return { tex: t, aspect: w / 88 };
+  }, [text, fg, bg, border]);
+  if (!tex) return null;
+  return (
+    <sprite position={position} scale={[height * aspect, height, 1]} renderOrder={10}>
+      <spriteMaterial map={tex} depthTest={false} transparent />
+    </sprite>
+  );
 }
 
 function SignBoard({ text, w, y, z }: { text: string; w: number; y: number; z: number }) {
@@ -207,13 +236,7 @@ function Scene(props: TwinProps) {
               <meshStandardMaterial color={heat(r)} />
             </mesh>
             {sel && <Line points={[[W(z.x), 0.1, Z(z.y)], [W(z.x + z.w), 0.1, Z(z.y)], [W(z.x + z.w), 0.1, Z(z.y + z.d)], [W(z.x), 0.1, Z(z.y + z.d)], [W(z.x), 0.1, Z(z.y)]]} color="#1e1913" lineWidth={2.5} />}
-            {labels?.[z.id] && (
-              <Html position={[W(z.x + 1.5), 0.2, Z(z.y + 1.5)]} style={{ pointerEvents: "none" }} zIndexRange={[10, 0]}>
-                <div style={{ font: "600 11px var(--font-plex)", color: "#1e1913", background: "rgba(245,241,232,.92)", padding: "2px 6px", borderRadius: 3, whiteSpace: "nowrap", border: "1px solid #e6dfd1" }}>
-                  {labels[z.id]}
-                </div>
-              </Html>
-            )}
+            {labels?.[z.id] && <Label3D text={labels[z.id]} position={[W(z.x + z.w / 2), 4, Z(z.y + 2)]} height={3.6} />}
             {z.kind === "stage" && (
               <mesh position={[W(z.x + z.w - 4), 0.8, Z(z.y + z.d / 2)]} castShadow>
                 <boxGeometry args={[6, 1.6, 18]} /><meshStandardMaterial color="#3a2f26" flatShading />
@@ -249,7 +272,9 @@ function Fit() {
   // Keep the whole ground visible on narrow screens.
   useFrame(({ camera, size }) => {
     const cam = camera as THREE.PerspectiveCamera;
-    const want = size.width / size.height < 1 ? 70 : 38;
+    // Keep ~64° horizontal coverage whatever the aspect ratio (phone portrait → wider vertical fov).
+    const aspect = size.width / size.height;
+    const want = Math.min(78, Math.max(36, (2 * Math.atan(Math.tan((32 * Math.PI) / 180) / aspect) * 180) / Math.PI));
     if (Math.abs(cam.fov - want) > 0.5) { cam.fov = want; cam.updateProjectionMatrix(); }
   });
   return null;

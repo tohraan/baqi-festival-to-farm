@@ -1,8 +1,8 @@
 "use client";
 // One stall on its plot, inside the plot's allowed envelope (footprint × max height).
 import { Canvas } from "@react-three/fiber";
-import { Edges, Html, OrbitControls } from "@react-three/drei";
-import { MiniStall } from "./Twin3D";
+import { Edges, OrbitControls } from "@react-three/drei";
+import { Label3D, MiniStall } from "./Twin3D";
 import type { Plot, StallDesign } from "@/lib/types";
 
 export default function StallPreview({ plot, design, sign, autoRotate = true, height = 420 }: { plot: Plot; design: StallDesign; sign?: string; autoRotate?: boolean; height?: number | string }) {
@@ -29,9 +29,7 @@ export default function StallPreview({ plot, design, sign, autoRotate = true, he
           <mesh key={k} position={[k * (plot.w + 2.4), 1.2, 0]} castShadow><boxGeometry args={[plot.w - 1, 2.4, plot.d - 1.5]} /><meshStandardMaterial color="#d3c7ae" flatShading /></mesh>
         ))}
         <MiniStall d={design} x={0} z={0} sign={sign ?? design.signAr} />
-        <Html position={[plot.w / 2, plot.maxH, -plot.d / 2]} style={{ pointerEvents: "none" }}>
-          <div style={{ font: "500 11px var(--font-plex-mono)", color: env, whiteSpace: "nowrap", background: "rgba(245,241,232,.9)", padding: "1px 4px" }}>max {plot.maxH} m</div>
-        </Html>
+        <Label3D text={`max ${plot.maxH} m`} position={[plot.w / 2, plot.maxH + 0.3, -plot.d / 2]} height={0.4} fg={env} />
         <OrbitControls makeDefault enablePan={false} minDistance={5} maxDistance={30} maxPolarAngle={1.45} autoRotate={autoRotate} autoRotateSpeed={0.5} target={[0, 1.2, 0]} />
       </Canvas>
     </div>
