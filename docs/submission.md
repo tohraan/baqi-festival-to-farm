@@ -10,3 +10,6 @@
 ## Next
 - Milestone 3 (15 Dec, pass/fail): working core + tested with 2 real people.
 - Final (19 Dec, pass/fail): working MVP + all proof.
+
+## Check-in 2 update (saved 10 Dec 2026, 23:51 UAE)
+After the four-role build went live (commit dd34e50, deploy verified), the plan was re-saved (1,602 chars) to describe what is now built: visitor twin, exhibitor plot + 3D stall design with rules check, organizer console, youth shifts, after-festival sales, impact ledger; next step is Milestone 3 testing with 2 real people.
