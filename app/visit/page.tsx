@@ -8,6 +8,7 @@ import { LEVEL_LABEL, heat, level, queueMinutes } from "@/lib/sim";
 import { routeTo } from "@/lib/venue";
 import { PlanView } from "@/components/PlanView";
 import { SimBar } from "@/components/SimBar";
+import { CrowdCurve } from "@/components/CrowdCurve";
 
 const Twin3D = dynamic(() => import("@/components/Twin3D"), { ssr: false, loading: () => <div className="grid h-[520px] place-items-center rounded-md border border-dune text-sm text-ink/50">Loading the 3D map…</div> });
 
@@ -94,6 +95,14 @@ export default function VisitMap() {
                   <span className="block text-xs text-ink/50">{t("Walking time grows with the crowd.", "يزيد وقت المشي مع الازدحام.")}</span>
                 </p>
               )}
+            </div>
+          )}
+
+          {zone && zone.kind !== "gate" && (
+            <div className="card !p-4">
+              <h2 className="font-semibold">{t(`Best time for ${zone.name.en}`, `أفضل وقت لـ${zone.name.ar}`)}</h2>
+              <p className="mb-2 text-xs text-ink/50">{t("Tonight, simulated. Tap a bar to jump there. Dashed line: packed.", "الليلة، محاكاة. اضغط عموداً للانتقال إليه. الخط المتقطع: مكتظ.")}</p>
+              <CrowdCurve zone={zone} now={sim.t} label={t("Quietest 17:00–22:00", "الأهدأ ١٧:٠٠–٢٢:٠٠")} onPick={(v) => { sim.setT(v); sim.setRunning(false); }} />
             </div>
           )}
 
