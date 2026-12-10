@@ -26,6 +26,7 @@ const LANES: { role: [string, string]; who: [string, string]; first: [string, st
     role: ["Organizer", "المنظّم"], who: ["Market operations team", "فريق تشغيل السوق"],
     first: ["Set capacities and plots once; then run the evening from one screen.", "حدّد السعات والقطع مرة واحدة، ثم أدر الأمسية من شاشة واحدة."],
     steps: [
+      { en: "Set up the event: dates, capacity, fees", ar: "جهّز الفعالية: التواريخ والسعة والرسوم", href: "/admin/setup" },
       { en: "Lay out zones and plots", ar: "خطّط المناطق والقطع", href: "/admin/layout" },
       { en: "Review stall designs", ar: "راجع تصاميم الأجنحة", href: "/admin/applications" },
       { en: "Post youth shifts", ar: "انشر مناوبات الشباب", href: "/admin/staffing" },
