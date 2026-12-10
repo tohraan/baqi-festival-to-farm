@@ -11,7 +11,7 @@ Spec: docs/product-design.md. Rules: docs/tatweer-guidelines.md.
 - [x] Organizer: /admin live ops, /admin/layout editor, /admin/applications, /admin/staffing
 - [x] Youth: market shifts tab
 - [x] docs/architecture.md
-- [ ] Mobile + Arabic pass, screenshots
+- [x] Mobile + Arabic pass, screenshots
 - [x] README update
 
 ## Iterations
@@ -20,9 +20,11 @@ Spec: docs/product-design.md. Rules: docs/tatweer-guidelines.md.
 - 00:05 · fba6bf4 · drei Html labels → canvas sprites (fixed React unmount errors), aspect-aware twin camera for phones, seed versioning, bilingual footer. Mobile (390 px) and Arabic RTL checked on /visit, /admin, /producer/stall, /youth.
 - 00:15 · cdb1c32 · /how journeys page (4 roles × steps × background jobs), onboarding → plot booking link, docs/proof.md (Milestone 3 test kit).
 
-- 01:30 · d9dcfa9 → d035961 · backlog cleared: visitor "best time for this zone" curve (tap a bar to jump the sim), organizer /admin/setup wizard (event, grounds, exhibitor rules, review) wired to live ops and staffing rate, exhibitor home shows zone footfall peak and plot fee vs festival sales, Impact gets market-side metrics, focus rings + reduced motion + DPR 1.5 cap, fixed undefined `henna` classes (theme token is `saffron`). All checked in Chrome.
+- 00:15 · d9dcfa9 → d035961 · backlog cleared: visitor "best time for this zone" curve (tap a bar to jump the sim), organizer /admin/setup wizard (event, grounds, exhibitor rules, review) wired to live ops and staffing rate, exhibitor home shows zone footfall peak and plot fee vs festival sales, Impact gets market-side metrics, focus rings + reduced motion + DPR 1.5 cap, fixed undefined `henna` classes (theme token is `saffron`). All checked in Chrome.
 
-## Backlog (done in the 01:30 iteration, kept for the record)
+- 00:40 · mobile (390 px) + Arabic pass on /admin/setup, /producer, /visit, /impact. Fixed: active role tab now scrolls into view on phones (Setup was off-screen); nav has aria-current and a label. Fixed a real hydration error whenever the saved demo state differs from the server (e.g. Arabic): Suspense content streams in after the store loads, so `useStore()` now returns the server state while a component hydrates (useSyncExternalStore flag), then the live state. Console clean on /admin, /producer, /visit, /admin/setup in Arabic.
+
+## Backlog (done in the 00:15 iteration, kept for the record)
 1. Organizer onboarding: /admin/setup wizard (event name and dates, grounds template, zone capacities) so the admin has a first-run flow.
 2. Visitor "best time to come": per-zone crowd curve for the evening (from lib/sim) on /visit.
 3. Exhibitor dashboard: my zone's footfall across the evening, and plot fee vs sales.

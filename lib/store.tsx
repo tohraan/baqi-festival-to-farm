@@ -1,5 +1,5 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { buildSeedLedger, producers as seedProducers, products as seedProducts, youth as seedYouth } from "./seed";
 import type { Application, EventCfg, ImpactEvent, Lang, Origin, Phase, Plot, Producer, Product, Registry, Shift, TourBooking, Youth, Zone } from "./types";
 import { buildApplications, buildPlots, buildShifts, zones as seedZones } from "./venue";
@@ -127,8 +127,17 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
 }
 
+// What the server rendered: seed state in English. Used while a component hydrates.
+const SERVER_STATE = initial();
+const noop = () => () => {};
+
 export function useStore() {
   const c = useContext(Ctx);
   if (!c) throw new Error("StoreProvider missing");
-  return c;
+  // Suspense content can stream in after the saved demo state (e.g. Arabic) has loaded.
+  // During its hydration this is false, so it renders exactly what the server sent,
+  // then re-renders with the live state.
+  const hydrated = useSyncExternalStore(noop, () => true, () => false);
+  const server = useMemo(() => ({ ...c, s: SERVER_STATE, t: (en: string) => en, tr: (l: { en: string }) => l.en, ready: false }), [c]);
+  return hydrated ? c : (server as Store);
 }

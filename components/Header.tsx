@@ -61,16 +61,21 @@ export function Header() {
   const path = usePathname();
   const role = ROLES.find((r) => r.id === (roleForPath(path) ?? s.persona)) ?? ROLES[0];
   const isLanding = path === "/";
+  const navRef = useRef<HTMLElement>(null);
+  // On phones the role nav scrolls sideways: keep the current page's tab in view.
+  useEffect(() => {
+    navRef.current?.querySelector<HTMLElement>('[aria-current="page"]')?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [path, s.lang]);
   return (
     <header className="sticky top-0 z-40 border-b border-dune bg-sand/95 backdrop-blur">
       <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
         <Link href="/"><Logo /></Link>
         {!isLanding && (
-          <nav className="no-scrollbar order-3 -mx-1 flex w-full gap-4 overflow-x-auto px-1 text-sm sm:order-none sm:w-auto">
+          <nav ref={navRef} aria-label={t("Pages", "الصفحات")} className="no-scrollbar order-3 -mx-1 flex w-full gap-4 overflow-x-auto px-1 text-sm sm:order-none sm:w-auto">
             {role.nav.map((l) => {
               const on = l.exact ? path === l.match : path.startsWith(l.match);
               return (
-                <Link key={l.href} href={l.href} className={`whitespace-nowrap border-b-2 py-1 ${on ? "border-saffron font-semibold text-ink" : "border-transparent text-ink/60 hover:text-ink"}`}>
+                <Link key={l.href} href={l.href} aria-current={on ? "page" : undefined} className={`whitespace-nowrap border-b-2 py-1 ${on ? "border-saffron font-semibold text-ink" : "border-transparent text-ink/60 hover:text-ink"}`}>
                   {t(l.en, l.ar)}
                 </Link>
               );
