@@ -13,7 +13,7 @@ function Inner() {
   const station = (q.get("station") as "liwa" | "madinat_zayed") ?? "liwa";
   const arrival = q.get("arrival") ?? "08:20";
   const [sent, setSent] = useState(false);
-  if (!y) return <div className="card">{t("Host not found", "المضيف غير موجود")}</div>;
+  if (!y) return <div className="card mt-6"><h1 className="font-semibold">{t("Host not found", "المضيف غير موجود")}</h1><Link href="/go" className="mt-2 inline-block text-sm underline">{t("See all hosts", "كل المضيفين")}</Link></div>;
   function book() {
     set((p) => ({ bookings: [...p.bookings, { id: `b-${Date.now()}`, youthId: y!.id, station, arrival, destination: "Umm Saeed's farm", status: "requested", fee: y!.rate, hours: 2.5 }], toast: t("Request sent to " + y!.name.en, "أُرسل الطلب إلى " + y!.name.ar) }));
     setSent(true);

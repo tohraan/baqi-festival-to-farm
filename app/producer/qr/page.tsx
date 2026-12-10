@@ -19,7 +19,7 @@ export default function QrPoster() {
       </div>
       <div className="border-[1.5px] border-saffron bg-white p-2" style={{ borderRadius: 4 }}>
         <div className="border border-saffron/40 px-8 py-8 text-center" style={{ borderRadius: 2 }}>
-          <div className="text-3xl font-bold">{p.name.ar}</div>
+          <h1 className="text-3xl font-bold">{p.name.ar}</h1>
           <div className="mt-1 text-lg text-ink/70">{p.name.en}</div>
           <div className="mx-auto my-6 w-64"><QRCodeSVG value={url} size={256} fgColor="#1e1913" className="h-auto w-full" /></div>
           <div className="text-xl font-semibold">امسح لتطلب بعد المهرجان</div>
