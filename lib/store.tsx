@@ -1,7 +1,7 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { buildSeedLedger, producers as seedProducers, products as seedProducts, youth as seedYouth } from "./seed";
-import type { Application, ImpactEvent, Lang, Origin, Phase, Plot, Producer, Product, Registry, Shift, TourBooking, Youth, Zone } from "./types";
+import type { Application, EventCfg, ImpactEvent, Lang, Origin, Phase, Plot, Producer, Product, Registry, Shift, TourBooking, Youth, Zone } from "./types";
 import { buildApplications, buildPlots, buildShifts, zones as seedZones } from "./venue";
 
 export type Persona = "producer" | "visitor" | "youth" | "organizer";
@@ -24,6 +24,7 @@ interface State {
   shifts: Shift[];
   acks: string[];
   simT: number;
+  event: EventCfg;
   toast: string | null;
 }
 
@@ -47,6 +48,11 @@ const initial = (): State => ({
   shifts: buildShifts(),
   acks: [],
   simT: 20 * 60 + 15,
+  event: {
+    nameEn: "Winter market (demo)", nameAr: "سوق الشتاء (تجريبي)",
+    start: "2026-12-14", end: "2026-12-27", opens: "16:00", closes: "00:00", applyBy: "2026-12-07",
+    docs: { licence: true, food: true, extinguisher: true }, youthRate: 30, setupDone: true,
+  },
   toast: null,
 });
 

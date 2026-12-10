@@ -144,3 +144,17 @@ export interface Shift {
   youthId?: string;
   status: "open" | "taken" | "in_progress" | "done";
 }
+
+/** Organizer's event settings, set once in /admin/setup. */
+export interface EventCfg {
+  nameEn: string;
+  nameAr: string;
+  start: string; // yyyy-mm-dd
+  end: string;
+  opens: string; // HH:MM
+  closes: string;
+  applyBy: string;
+  docs: { licence: boolean; food: boolean; extinguisher: boolean };
+  youthRate: number;
+  setupDone: boolean;
+}

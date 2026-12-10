@@ -49,6 +49,7 @@ export const ROLES: RoleDef[] = [
       { href: "/admin/applications", match: "/admin/applications", en: "Applications", ar: "الطلبات" },
       { href: "/admin/staffing", match: "/admin/staffing", en: "Staffing", ar: "التوظيف" },
       { href: "/impact", match: "/impact", en: "Impact", ar: "الأثر" },
+      { href: "/admin/setup", match: "/admin/setup", en: "Setup", ar: "الإعداد" },
     ],
   },
 ];

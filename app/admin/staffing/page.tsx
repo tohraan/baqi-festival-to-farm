@@ -10,7 +10,7 @@ const hrs = (a: string, b: string) => { const [h1, m1] = a.split(":").map(Number
 
 export default function Staffing() {
   const { s, set, t, tr } = useStore();
-  const [f, setF] = useState({ zoneId: "z_food", role: "steward" as ShiftRole, start: "18:00", end: "22:00", rate: 30 });
+  const [f, setF] = useState({ zoneId: "z_food", role: "steward" as ShiftRole, start: "18:00", end: "22:00", rate: s.event.youthRate });
   const cost = s.shifts.reduce((a, x) => a + x.hours * x.rate, 0);
   const filled = s.shifts.filter((x) => x.status !== "open");
   const post = () => {

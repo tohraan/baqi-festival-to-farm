@@ -42,7 +42,8 @@ export default function LiveOps() {
       <div className="mb-4 mt-6 flex flex-wrap items-end justify-between gap-3">
         <div>
           <div className="text-sm text-saffron">{t("Organizer · live operations", "المنظّم · التشغيل المباشر")}</div>
-          <h1 className="mt-1 text-3xl font-semibold">{t("Festival market, tonight", "سوق المهرجان، الليلة")}</h1>
+          <h1 className="mt-1 text-3xl font-semibold">{t(s.event.nameEn, s.event.nameAr)}</h1>
+          <div className="mt-1 text-sm text-ink/60"><span className="num"><bdi dir="ltr">{s.event.start} → {s.event.end} · {s.event.opens}–{s.event.closes}</bdi></span> · <Link href="/admin/setup" className="underline underline-offset-2">{t("Event settings", "إعدادات الفعالية")}</Link></div>
         </div>
         <SimBar {...sim} />
       </div>
