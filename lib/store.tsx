@@ -1,0 +1,107 @@
+"use client";
+import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { buildSeedLedger, producers as seedProducers, products as seedProducts, youth as seedYouth } from "./seed";
+import type { ImpactEvent, Lang, Origin, Phase, Producer, Product, Registry, TourBooking, Youth } from "./types";
+
+export type Persona = "producer" | "visitor" | "youth" | "organizer";
+
+interface State {
+  lang: Lang;
+  persona: Persona;
+  clock: Phase;
+  producers: Producer[];
+  products: Product[];
+  youth: Youth[];
+  registry: Record<string, Registry>;
+  ledger: ImpactEvent[];
+  bookings: TourBooking[];
+  follows: string[];
+  stamps: string[];
+  toast: string | null;
+}
+
+const initial = (): State => ({
+  lang: "en",
+  persona: "visitor",
+  clock: "festival",
+  producers: seedProducers,
+  products: seedProducts,
+  youth: seedYouth,
+  registry: {},
+  ledger: buildSeedLedger(),
+  bookings: [],
+  follows: [],
+  stamps: [],
+  toast: null,
+});
+
+const KEY = "baqi-demo-v2";
+
+function useStoreImpl() {
+  const [s, setS] = useState<State>(initial);
+  const [ready, setReady] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (raw) setS({ ...initial(), ...JSON.parse(raw), toast: null });
+    } catch {}
+    setReady(true);
+  }, []);
+
+  useEffect(() => {
+    if (!ready) return;
+    const { toast, ...rest } = s;
+    void toast;
+    localStorage.setItem(KEY, JSON.stringify(rest));
+    document.documentElement.lang = s.lang;
+    document.documentElement.dir = s.lang === "ar" ? "rtl" : "ltr";
+  }, [s, ready]);
+
+  useEffect(() => {
+    if (!s.toast) return;
+    const t = setTimeout(() => setS((p) => ({ ...p, toast: null })), 2600);
+    return () => clearTimeout(t);
+  }, [s.toast]);
+
+  const set = useCallback((patch: Partial<State> | ((p: State) => Partial<State>)) => {
+    setS((p) => ({ ...p, ...(typeof patch === "function" ? patch(p) : patch) }));
+  }, []);
+
+  const t = useCallback((en: string, ar: string) => (s.lang === "ar" ? ar : en), [s.lang]);
+  const tr = useCallback((l: { en: string; ar: string }) => l[s.lang], [s.lang]);
+
+  const log = useCallback(
+    (e: Omit<ImpactEvent, "id" | "phase" | "live" | "origin"> & { origin?: Origin; phase?: Phase }, toast?: string) =>
+      setS((p) => ({
+        ...p,
+        toast: toast ?? p.toast,
+        ledger: [
+          ...p.ledger,
+          { id: `live-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, origin: "not_stated", phase: p.clock, live: true, ...e },
+        ],
+      })),
+    [],
+  );
+
+  const reset = useCallback(() => {
+    localStorage.removeItem(KEY);
+    setS({ ...initial(), lang: s.lang });
+  }, [s.lang]);
+
+  return useMemo(() => ({ s, set, t, tr, log, reset, ready }), [s, set, t, tr, log, reset, ready]);
+}
+
+type Store = ReturnType<typeof useStoreImpl>;
+const Ctx = createContext<Store | null>(null);
+
+export function StoreProvider({ children }: { children: React.ReactNode }) {
+  const store = useStoreImpl();
+  return <Ctx.Provider value={store}>{children}</Ctx.Provider>;
+}
+
+export function useStore() {
+  const c = useContext(Ctx);
+  if (!c) throw new Error("StoreProvider missing");
+  return c;
+}
