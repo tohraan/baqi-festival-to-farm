@@ -15,7 +15,7 @@ export default function YouthHome() {
   const upd = (id: string, patch: Partial<TourBooking>) => set((p) => ({ bookings: p.bookings.map((b) => (b.id === id ? { ...b, ...patch } : b)) }));
   function finish(b: TourBooking) {
     upd(b.id, { status: "done" });
-    log({ type: "youth_hours", amount: b.fee, count: 1, hours: b.hours, youthId: y.id, label: "Station welcome + farm visit" }, t(`+${b.hours} h logged · AED ${b.fee} earned · badge unlocked 🏅`, `+${b.hours} ساعة · ${b.fee} درهم · وسام جديد 🏅`));
+    log({ type: "youth_hours", amount: b.fee, count: 1, hours: b.hours, youthId: y.id, label: "Station welcome + farm visit" }, t(`+${b.hours} h logged · AED ${b.fee} earned · badge unlocked `, `+${b.hours} ساعة · ${b.fee} درهم · وسام جديد `));
     if (!y.badges.includes("First farm visit")) set((p) => ({ youth: p.youth.map((x) => (x.id === y.id ? { ...x, badges: [...x.badges, "First farm visit"] } : x)) }));
   }
   return (
@@ -33,22 +33,22 @@ export default function YouthHome() {
         {mine.length === 0 && <p className="mt-2 text-sm text-date/60">{t("No requests yet. Book Hamad from ", "لا طلبات بعد. احجز حمد من ")}<Link className="text-palm underline" href="/go">/go</Link>.</p>}
         <ul className="mt-3 space-y-3">
           {mine.map((b) => (
-            <li key={b.id} className="pop flex flex-wrap items-center gap-3 rounded-2xl bg-sand p-4">
+            <li key={b.id} className="pop flex flex-wrap items-center gap-3 rounded-md bg-sand p-4">
               <div className="flex-1">
-                <div className="font-semibold">🚆 {tr(STATIONS[b.station])} {b.arrival} → {b.destination}</div>
+                <div className="font-semibold">{tr(STATIONS[b.station])} {b.arrival} → {b.destination}</div>
                 <div className="text-xs text-date/60">{b.hours} h · AED {b.fee} · <span className="chip">{b.status}</span></div>
               </div>
               {b.status === "requested" && <button className="btn !bg-palm" onClick={() => upd(b.id, { status: "accepted" })}>{t("Accept", "قبول")}</button>}
               {b.status === "accepted" && <button className="btn" onClick={() => upd(b.id, { status: "in_progress" })}>{t("Check in", "تسجيل حضور")}</button>}
               {b.status === "in_progress" && <button className="btn !bg-saffron" onClick={() => finish(b)}>{t("Check out", "تسجيل انصراف")}</button>}
-              {b.status === "done" && <span className="text-sm font-semibold text-palm">✓ {t("Logged", "سُجّل")}</span>}
+              {b.status === "done" && <span className="text-sm font-semibold text-palm">{t("Logged", "سُجّل")}</span>}
             </li>
           ))}
         </ul>
       </div>
       <div className="card mt-4">
         <h2 className="text-xl font-semibold">{t("Badges", "الأوسمة")}</h2>
-        <div className="mt-3 flex flex-wrap gap-2">{y.badges.map((b) => <span key={b} className="pop rounded-2xl bg-dune px-4 py-2 text-sm font-semibold">🏅 {b}</span>)}</div>
+        <div className="mt-3 flex flex-wrap gap-2">{y.badges.map((b) => <span key={b} className="pop rounded-md bg-dune px-4 py-2 text-sm font-semibold">{b}</span>)}</div>
       </div>
     </div>
   );

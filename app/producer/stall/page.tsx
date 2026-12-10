@@ -23,9 +23,9 @@ export default function StallDesigner() {
         <div className="card h-[420px] !p-0 overflow-hidden"><Stall3D tpl={tpl} color={color} sign={sign} /></div>
         <div className="card space-y-5">
           <div><div className="text-sm font-semibold">{t("Template", "القالب")}</div>
-            <div className="mt-2 grid grid-cols-3 gap-2">{TPL.map(([k, en, ar]) => <button key={k} onClick={() => setTpl(k)} className={`rounded-2xl px-2 py-3 text-xs font-semibold ring-1 ring-date/20 ${tpl === k ? "bg-date text-sand" : ""}`}>{t(en, ar)}</button>)}</div></div>
+            <div className="mt-2 grid grid-cols-3 gap-2">{TPL.map(([k, en, ar]) => <button key={k} onClick={() => setTpl(k)} className={`rounded-md px-2 py-3 text-xs font-semibold ring-1 ring-date/20 ${tpl === k ? "bg-date text-sand" : ""}`}>{t(en, ar)}</button>)}</div></div>
           <div><div className="text-sm font-semibold">{t("Colour", "اللون")}</div>
-            <div className="mt-2 flex gap-2">{COLORS.map((c) => <button key={c} onClick={() => setColor(c)} className={`h-9 w-9 rounded-full ring-2 ${color === c ? "ring-saffron ring-offset-2" : "ring-transparent"}`} style={{ background: c }} />)}</div></div>
+            <div className="mt-2 flex gap-2">{COLORS.map((c) => <button key={c} onClick={() => setColor(c)} className={`h-9 w-9 rounded-md ring-2 ${color === c ? "ring-saffron ring-offset-2" : "ring-transparent"}`} style={{ background: c }} />)}</div></div>
           <label className="block text-sm font-semibold">{t("Sign", "اللافتة")}<input className="input mt-1" value={sign} onChange={(e) => setSign(e.target.value)} /></label>
           <button className="btn w-full" onClick={() => set({ toast: t("Design saved (prototype)", "تم حفظ التصميم (نموذج)") })}>{t("Save design", "احفظ التصميم")}</button>
           <Link href="/producer" className="block text-center text-sm font-semibold text-palm">← {t("Dashboard", "لوحة التحكم")}</Link>

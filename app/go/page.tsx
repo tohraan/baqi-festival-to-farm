@@ -16,17 +16,17 @@ export default function Go() {
       <div className="card grid gap-4 sm:grid-cols-3">
         <div className="sm:col-span-2"><div className="text-sm font-semibold">{t("Station", "المحطة")}</div>
           <div className="mt-2 flex gap-2">{(Object.keys(STATIONS) as (keyof typeof STATIONS)[]).map((k) => (
-            <button key={k} onClick={() => setStation(k)} className={`flex-1 rounded-2xl px-3 py-3 text-sm font-semibold ring-1 ring-date/20 ${station === k ? "bg-date text-sand" : ""}`}>🚆 {tr(STATIONS[k])}</button>))}
+            <button key={k} onClick={() => setStation(k)} className={`flex-1 rounded-md px-3 py-3 text-sm font-semibold ring-1 ring-date/20 ${station === k ? "bg-date text-sand" : ""}`}>{tr(STATIONS[k])}</button>))}
           </div></div>
         <label className="text-sm font-semibold">{t("Your train arrives", "وصول قطارك")}<input type="time" className="input mt-2" value={arrival} onChange={(e) => setArrival(e.target.value)} /></label>
       </div>
-      <div className="mt-2 text-xs text-date/60">ℹ️ {t("Transport by licensed taxi or your hire car. Hosts don't drive passengers for pay (rule to verify). No timetable integration in this demo.", "التنقل بسيارة أجرة مرخّصة أو سيارتك المستأجرة. المضيفون لا ينقلون الركاب بأجر (قاعدة للتحقق). لا ربط بجداول القطار في هذا العرض.")}</div>
+      <div className="mt-2 text-xs text-date/60">{t("Transport by licensed taxi or your hire car. Hosts don't drive passengers for pay (rule to verify). No timetable integration in this demo.", "التنقل بسيارة أجرة مرخّصة أو سيارتك المستأجرة. المضيفون لا ينقلون الركاب بأجر (قاعدة للتحقق). لا ربط بجداول القطار في هذا العرض.")}</div>
       <h2 className="mb-3 mt-8 text-xl font-semibold">{t("Available hosts", "المضيفون المتاحون")}</h2>
       <div className="grid gap-3 sm:grid-cols-3">
         {s.youth.map((y) => (
           <Link key={y.id} href={`/go/guide/${y.slug}?station=${station}&arrival=${arrival}`} className="card transition hover:-translate-y-1">
             <div className="flex items-center gap-3">
-              <div className="grid h-12 w-12 place-items-center rounded-full bg-palm text-lg font-bold text-white">{tr(y.name)[0]}</div>
+              <div className="grid h-12 w-12 place-items-center rounded-md bg-palm text-lg font-bold text-white">{tr(y.name)[0]}</div>
               <div><div className="font-semibold">{tr(y.name)}, {y.age}</div><div className="text-xs text-date/60">{tr(y.town)} · {y.languages.join(" · ")}</div></div>
             </div>
             <div className="mt-3 flex flex-wrap gap-1">

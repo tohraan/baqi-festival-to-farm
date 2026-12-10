@@ -44,3 +44,10 @@ export function summarize(ledger: ImpactEvent[], producerId?: string) {
 }
 
 export const aed = (n: number) => "AED " + Math.round(n).toLocaleString("en-US");
+
+export const PHASE_LABEL: Record<Phase, { en: string; ar: string }> = {
+  festival: { en: "Dec, festival", ar: "ديسمبر، المهرجان" },
+  after: { en: "Jan, after", ar: "يناير، بعده" },
+  offseason: { en: "Feb to Jun", ar: "فبراير إلى يونيو" },
+  july: { en: "Jul, rutab", ar: "يوليو، الرطب" },
+};

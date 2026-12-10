@@ -9,88 +9,88 @@ export default function Home() {
   const { s, set, t, tr } = useStore();
   const m = summarize(s.ledger);
   const steps = [
-    { n: "01", en: "Speak to list", ar: "تكلّم لتعرض", d: { en: "Producer lists products by voice in Arabic, in under 2 minutes.", ar: "المنتج يعرض منتجاته بصوته بالعربي في أقل من دقيقتين." }, href: "/producer/onboard" },
-    { n: "02", en: "QR at the stall", ar: "رمز QR في الجناح", d: { en: "The stall from the official festival app gets a QR that keeps the buyer.", ar: "الجناح المعتمد من تطبيق المهرجان يحصل على رمز يحفظ الزبون." }, href: "/producer/qr" },
-    { n: "03", en: "Sell after they leave", ar: "بيع بعد المغادرة", d: { en: "Reorders, boxes, adopt-a-palm, rutab pre-orders with farm pickup.", ar: "إعادة طلب وصناديق وتبنّي نخلة وحجز رطب مع استلام من المزرعة." }, href: "/p/umm-saeed" },
-    { n: "04", en: "Youth host the last mile", ar: "الشباب يستضيفون", d: { en: "Local youth meet train visitors at Liwa station and take them to farms.", ar: "شباب المنطقة يستقبلون زوار القطار في محطة ليوا ويرافقونهم إلى المزارع." }, href: "/go" },
-    { n: "05", en: "Proof of who gained", ar: "إثبات من استفاد", d: { en: "Every dirham and hour, computed from the platform's own records.", ar: "كل درهم وساعة محسوبة من سجلات المنصة نفسها." }, href: "/impact" },
+    { en: "The farm lists its produce by speaking Arabic into a phone. No forms.", ar: "تعرض المزرعة منتجاتها بالكلام بالعربية في الهاتف، بلا استمارات.", href: "/producer/onboard" },
+    { en: "A printed code sits on the stall the family already booked through the festival app.", ar: "رمز مطبوع على الجناح الذي حجزته العائلة عبر تطبيق المهرجان.", href: "/producer/qr" },
+    { en: "Visitors who scan it can order again in January, adopt a palm, or reserve July rutab.", ar: "من يمسحه يستطيع الطلب مجدداً في يناير، أو تبنّي نخلة، أو حجز رطب يوليو.", href: "/p/umm-saeed" },
+    { en: "Young people from the region meet train passengers at Liwa station and walk them to the farm.", ar: "شباب المنطقة يستقبلون ركاب القطار في محطة ليوا ويرافقونهم إلى المزرعة.", href: "/go" },
+    { en: "Every sale and paid hour is written to a ledger, so the region can see who gained.", ar: "كل بيع وكل ساعة مدفوعة تُسجَّل، لترى المنطقة من استفاد.", href: "/impact" },
   ];
-  const personas: { id: Persona; href: string; emoji: string; name: string; role: string }[] = [
-    { id: "producer", href: "/producer/onboard", emoji: "🌴", name: t("Umm Saeed", "أم سعيد"), role: t("Date farmer, Liwa (fictional)", "مزارعة تمور، ليوا (خيالية)") },
-    { id: "visitor", href: "/p/umm-saeed", emoji: "🧳", name: t("Noura", "نورة"), role: t("Visitor from Abu Dhabi (fictional)", "زائرة من أبوظبي (خيالية)") },
-    { id: "youth", href: "/youth", emoji: "🧭", name: t("Hamad, 19", "حمد، ١٩"), role: t("Youth host, Madinat Zayed (fictional)", "مضيف شاب، مدينة زايد (خيالي)") },
-    { id: "organizer", href: "/impact", emoji: "📊", name: t("Organizer", "المنظِّم"), role: t("Region impact view", "أثر المنطقة") },
+  const personas: { id: Persona; href: string; name: string; role: string }[] = [
+    { id: "producer", href: "/producer/onboard", name: t("Umm Saeed", "أم سعيد"), role: t("runs a date farm in Liwa", "تدير مزرعة تمور في ليوا") },
+    { id: "visitor", href: "/p/umm-saeed", name: t("Noura", "نورة"), role: t("visits from Abu Dhabi", "تزور من أبوظبي") },
+    { id: "youth", href: "/youth", name: t("Hamad", "حمد"), role: t("19, hosts visitors from Madinat Zayed", "١٩ عاماً، يستضيف الزوار من مدينة زايد") },
+    { id: "organizer", href: "/impact", name: t("The region", "المنطقة"), role: t("reads the ledger", "تقرأ السجل") },
   ];
   return (
-    <div className="space-y-14">
-      <section className="relative overflow-hidden rounded-[2.5rem] bg-date px-6 py-12 text-sand sm:px-12 sm:py-16">
-        <div className="pointer-events-none absolute -end-20 -top-24 h-80 w-80 rounded-full bg-saffron/30 blur-3xl" />
-        <div className="pointer-events-none absolute -bottom-32 -start-10 h-72 w-[40rem] rounded-[50%] bg-dune/20 blur-2xl" />
-        <div className="relative max-w-3xl">
-          <div className="text-xs font-bold uppercase tracking-[.25em] text-saffron">{t("Tatweer · Community track · Al Dhafra", "تطوير · مسار المجتمع · الظفرة")}</div>
-          <h1 className="mt-4 text-4xl font-semibold leading-[1.05] sm:text-6xl">
-            {t("The festival ends.", "ينتهي المهرجان.")}<br />
-            <span className="text-saffron">{t("The farm keeps selling.", "وتستمر المزرعة في البيع.")}</span>
+    <div className="space-y-20 pt-10">
+      <section className="grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <div>
+          <p className="text-sm text-saffron">{t("Al Dhafra · Liwa 2027 · 11 Dec to 2 Jan", "الظفرة · ليوا ٢٠٢٧ · ١١ ديسمبر إلى ٢ يناير")}</p>
+          <h1 className="mt-4 text-4xl font-semibold leading-[1.1] sm:text-[56px]">
+            {t("Keep selling to festival visitors after they go home.", "استمر في البيع لزوار المهرجان بعد عودتهم إلى بيوتهم.")}
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-sand/80">
-            {t("Baqi turns a Liwa stall visit into a year-round relationship: reorders, palm adoption, July rutab pick-ups, and paid work for local youth.",
-               "«باقي» يحوّل زيارة جناح في ليوا إلى علاقة طوال السنة: إعادة الطلب، وتبنّي النخيل، واستلام الرطب في يوليو، وعمل مدفوع لشباب المنطقة.")}
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink/70">
+            {t("A stall at Liwa meets thousands of buyers in three weeks, then loses all of them. Baqi gives each family farm a page those buyers can come back to, and pays local young people to bring them to the farm.",
+               "جناح في ليوا يلتقي آلاف المشترين في ثلاثة أسابيع ثم يفقدهم جميعاً. «باقي» يعطي كل مزرعة عائلية صفحة يعود إليها هؤلاء المشترون، ويدفع لشباب المنطقة ليرافقوهم إلى المزرعة.")}
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/producer/onboard" className="btn !bg-saffron hover:!bg-white hover:!text-date">{t("Start the demo →", "ابدأ العرض ←")}</Link>
-            <Link href="/impact" className="btn-ghost !text-sand !ring-sand/30">{t("See the impact", "شاهد الأثر")}</Link>
+            <Link href="/producer/onboard" className="btn">{t("Run the demo", "ابدأ العرض")}</Link>
+            <Link href="/impact" className="btn-ghost">{t("Open the ledger", "افتح السجل")}</Link>
           </div>
         </div>
-        <div className="relative mt-10 grid gap-3 sm:grid-cols-3">
-          {CONTEXT.map((c) => (
-            <div key={c.v} className="rounded-2xl bg-white/5 p-4 ring-1 ring-sand/10">
-              <div className="display text-2xl font-semibold text-saffron">{c.v}</div>
-              <div className="text-sm text-sand/80">{tr(c.l)}</div>
-              <div className="mt-1 text-[10px] uppercase tracking-wider text-sand/40">{t("Source", "المصدر")}: {c.src}</div>
-            </div>
+        <aside className="self-end">
+          <div className="text-xs text-ink/50">{t("What we know, from public sources", "ما نعرفه من مصادر عامة")}</div>
+          <ul className="mt-3">
+            {CONTEXT.map((c) => (
+              <li key={c.v} className="rule flex gap-4 py-3">
+                <span className="num w-24 shrink-0 text-lg font-medium">{c.v}</span>
+                <span className="text-sm leading-snug text-ink/75">{tr(c.l)}<span className="block text-[11px] text-ink/45">{c.src}</span></span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      </section>
+
+      <section className="grid gap-8 lg:grid-cols-[1fr_2fr]">
+        <h2 className="text-2xl font-semibold">{t("How it works", "كيف يعمل")}</h2>
+        <ol>
+          {steps.map((st, i) => (
+            <li key={i} className="rule">
+              <Link href={st.href} className="group flex gap-5 py-4">
+                <span className="num pt-0.5 text-sm text-saffron">{String(i + 1).padStart(2, "0")}</span>
+                <span className="flex-1 leading-relaxed group-hover:text-saffron">{tr(st)}</span>
+              </Link>
+            </li>
           ))}
+        </ol>
+      </section>
+
+      <section className="grid gap-8 lg:grid-cols-[1fr_2fr]">
+        <div>
+          <h2 className="text-2xl font-semibold">{t("Who gains", "من يستفيد")}</h2>
+          <p className="mt-2 text-sm text-ink/60">{t("One simulated season, six farms, three hosts.", "موسم محاكى: ست مزارع وثلاثة مضيفين.")}</p>
+          <div className="mt-3"><Seed /></div>
+        </div>
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 md:grid-cols-4">
+          <Kpi accent v={aed(m.kept)} l={t("stayed in Al Dhafra", "بقيت في الظفرة")} />
+          <Kpi v={aed(m.retained)} l={t("sold after the festival closed", "بيعت بعد إغلاق المهرجان")} />
+          <Kpi v={String(m.repeatBuyers)} l={t("buyers who came back", "مشترون عادوا")} />
+          <Kpi v={`${m.youthHours} h`} l={t("paid work for local youth", "عمل مدفوع لشباب المنطقة")} />
         </div>
       </section>
 
-      <section>
-        <h2 className="text-2xl font-semibold text-date">{t("One chain, five steps", "سلسلة واحدة، خمس خطوات")}</h2>
-        <div className="mt-5 grid gap-3 md:grid-cols-5">
-          {steps.map((st) => (
-            <Link key={st.n} href={st.href} className="card group transition hover:-translate-y-1">
-              <div className="display text-3xl font-semibold text-saffron">{st.n}</div>
-              <div className="mt-2 font-semibold text-date">{t(st.en, st.ar)}</div>
-              <p className="mt-1 text-sm text-date/70">{tr(st.d)}</p>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      <section>
-        <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-2xl font-semibold text-date">{t("Who gains", "من يستفيد")}</h2>
-          <Seed />
-        </div>
-        <div className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
-          <Kpi accent v={aed(m.kept)} l={t("kept in Al Dhafra (producers + youth)", "بقيت في الظفرة (منتجون + شباب)")} />
-          <Kpi v={aed(m.retained)} l={t("producer sales after the festival ended", "مبيعات المنتجين بعد انتهاء المهرجان")} />
-          <Kpi v={String(m.repeatBuyers)} l={t("repeat buyers", "مشترون عائدون")} />
-          <Kpi v={`${m.youthHours} h`} l={t("paid youth hours", "ساعات عمل مدفوعة للشباب")} />
-        </div>
-      </section>
-
-      <section>
-        <h2 className="text-2xl font-semibold text-date">{t("Enter as", "ادخل بصفة")}</h2>
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      <section className="grid gap-8 lg:grid-cols-[1fr_2fr]">
+        <h2 className="text-2xl font-semibold">{t("See it as", "شاهده بعين")}</h2>
+        <ul>
           {personas.map((p) => (
-            <Link key={p.id} href={p.href} onClick={() => set({ persona: p.id })} className="card flex items-center gap-4 transition hover:ring-saffron">
-              <span className="grid h-14 w-14 place-items-center rounded-2xl bg-dune text-3xl">{p.emoji}</span>
-              <span>
-                <span className="block font-semibold text-date">{p.name}</span>
-                <span className="block text-sm text-date/60">{p.role}</span>
-              </span>
-            </Link>
+            <li key={p.id} className="rule">
+              <Link href={p.href} onClick={() => set({ persona: p.id })} className="group flex items-baseline justify-between gap-4 py-4">
+                <span><span className="font-semibold group-hover:text-saffron">{p.name}</span> <span className="text-ink/60">{p.role}</span></span>
+                <span className="text-sm text-ink/40 group-hover:text-saffron">{t("Open", "افتح")}</span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
     </div>
   );

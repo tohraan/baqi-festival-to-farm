@@ -22,7 +22,7 @@ function Inner() {
     <div className="mx-auto max-w-md">
       <Link href="/go" className="text-sm font-semibold text-palm">← {t("Hosts", "المضيفون")}</Link>
       <div className="card mt-3 text-center">
-        <div className="mx-auto grid h-24 w-24 place-items-center rounded-full bg-palm text-4xl font-bold text-white">{tr(y.name)[0]}</div>
+        <div className="mx-auto grid h-24 w-24 place-items-center rounded-md bg-palm text-4xl font-bold text-white">{tr(y.name)[0]}</div>
         <h1 className="mt-3 text-3xl font-semibold">{tr(y.name)}, {y.age}</h1>
         <div className="text-sm text-date/60">{tr(y.town)} · {t("fictional", "خيالي")}</div>
         <div className="mt-3 flex flex-wrap justify-center gap-1">
@@ -32,13 +32,12 @@ function Inner() {
       </div>
       <div className="card mt-3 space-y-2 text-sm">
         <div className="font-semibold">{t("Station welcome + farm visit", "استقبال من المحطة + زيارة مزرعة")}</div>
-        <div>🚆 {tr(STATIONS[station])} · {arrival}</div>
-        <div>🌴 {t("Umm Saeed's farm: rutab pickup, palm walk, coffee", "مزرعة أم سعيد: استلام الرطب، جولة بين النخيل، قهوة")}</div>
-        <div>⏱ 2.5 h · <span className="display font-semibold">AED {y.rate}</span> {t("(100% to the host in this pilot)", "(١٠٠٪ للمضيف في هذه التجربة)")}</div>
+        <div>{tr(STATIONS[station])} · {arrival}</div>
+        <div>{t("Umm Saeed's farm: rutab pickup, palm walk, coffee", "مزرعة أم سعيد: استلام الرطب، جولة بين النخيل، قهوة")}</div>
+        <div>2.5 h · <span className="display font-semibold">AED {y.rate}</span> {t("(100% to the host in this pilot)", "(١٠٠٪ للمضيف في هذه التجربة)")}</div>
       </div>
       {sent ? (
         <div className="card pop mt-3 text-center">
-          <div className="text-3xl">📨</div>
           <div className="font-semibold">{t("Request sent. Hamad will confirm on WhatsApp.", "تم إرسال الطلب. سيؤكد المضيف عبر واتساب.")}</div>
           <Link href="/youth" className="btn mt-3">{t("Switch to youth view →", "انتقل لواجهة الشباب ←")}</Link>
         </div>

@@ -18,10 +18,10 @@ export default function Join() {
         <label className="block text-sm font-medium">{t("Name", "الاسم")}<input className="input mt-1" defaultValue="Hamad" /></label>
         <label className="block text-sm font-medium">{t("Town", "المدينة")}<input className="input mt-1" defaultValue="Madinat Zayed" /></label>
         <div><div className="text-sm font-medium">{t("Roles", "الأدوار")}</div>
-          <div className="mt-2 flex flex-wrap gap-1.5">{ROLES.map(([k, en, ar]) => <button key={k} onClick={() => setRoles(roles.includes(k) ? roles.filter((r) => r !== k) : [...roles, k])} className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 ring-palm/30 ${roles.includes(k) ? "bg-palm text-white" : ""}`}>{t(en, ar)}</button>)}</div></div>
+          <div className="mt-2 flex flex-wrap gap-1.5">{ROLES.map(([k, en, ar]) => <button key={k} onClick={() => setRoles(roles.includes(k) ? roles.filter((r) => r !== k) : [...roles, k])} className={`rounded-md px-3 py-1 text-xs font-semibold ring-1 ring-palm/30 ${roles.includes(k) ? "bg-palm text-white" : ""}`}>{t(en, ar)}</button>)}</div></div>
         <label className="block text-sm font-medium">{t("Volunteers.ae ID (optional)", "رقم Volunteers.ae (اختياري)")}<input className="input mt-1" dir="ltr" placeholder="VOL-…" /></label>
         <label className="block text-sm font-medium">{t("DCT tourist-guide licence no. (for the guide role)", "رقم ترخيص المرشد السياحي (لدور المرشد)")}<input className="input mt-1" dir="ltr" value={lic} onChange={(e) => setLic(e.target.value)} /></label>
-        {wantsGuide && !lic && <div className="rounded-2xl bg-saffron/15 p-3 text-sm">{t("Without a licence you'll be listed as a host, not a guide. DCT runs an Emirati tourist-guide training & licensing programme.", "بدون ترخيص ستُدرج كمضيف وليس مرشداً. لدى دائرة الثقافة والسياحة برنامج تدريب وترخيص المرشدين الإماراتيين.")}</div>}
+        {wantsGuide && !lic && <div className="rounded-md bg-saffron/15 p-3 text-sm">{t("Without a licence you'll be listed as a host, not a guide. DCT runs an Emirati tourist-guide training & licensing programme.", "بدون ترخيص ستُدرج كمضيف وليس مرشداً. لدى دائرة الثقافة والسياحة برنامج تدريب وترخيص المرشدين الإماراتيين.")}</div>}
         <div className="text-xs text-date/60">{t("Self-declared in this demo; not verified with DCT or Volunteers.ae.", "إقرار ذاتي في هذا العرض؛ لا تحقق مع الدائرة أو Volunteers.ae.")}</div>
         <Link href="/youth" className="btn w-full">{t("Save profile", "احفظ الملف")}</Link>
       </div>
