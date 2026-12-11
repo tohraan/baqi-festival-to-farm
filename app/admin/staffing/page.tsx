@@ -4,6 +4,7 @@ import { useStore } from "@/lib/store";
 import { SHIFT_ROLE } from "@/lib/venue";
 import { PageTitle, Kpi } from "@/components/ui";
 import { aed } from "@/lib/impact";
+import { downloadCsv } from "@/lib/csv";
 import type { Shift, ShiftRole } from "@/lib/types";
 
 const hrs = (a: string, b: string) => { const [h1, m1] = a.split(":").map(Number); const [h2, m2] = b.split(":").map(Number); return Math.max(0.5, ((h2 * 60 + m2) - (h1 * 60 + m1)) / 60); };
@@ -26,6 +27,12 @@ export default function Staffing() {
         <Kpi v={`${filled.length}/${s.shifts.length}`} l={t("filled", "مشغولة")} />
         <Kpi v={String(s.shifts.reduce((a, x) => a + x.hours, 0))} l={t("hours", "ساعات")} />
         <Kpi v={aed(cost)} l={t("paid to local youth if all filled", "تُدفع لشباب المنطقة إن شُغلت كلها")} accent />
+      </div>
+      <div className="mt-4 flex justify-end">
+        <button className="btn-ghost !py-1.5 text-sm" onClick={() => downloadCsv("baqi-youth-shifts.csv", s.shifts.map((x) => {
+          const y = s.youth.find((v) => v.id === x.youthId);
+          return { shift: x.id, day: x.day, zone: s.zones.find((z) => z.id === x.zoneId)?.name.en, role: SHIFT_ROLE[x.role].en, start: x.start, end: x.end, hours: x.hours, rate_aed_per_h: x.rate, pay_aed: x.status === "done" ? x.hours * x.rate : 0, youth: y?.name.en ?? "", status: x.status };
+        }))}>{t("Export CSV for payroll", "تصدير CSV للرواتب")}</button>
       </div>
 
       <div className="card mt-6 !p-4">

@@ -5,6 +5,7 @@ import { useStore } from "@/lib/store";
 import { PlanView } from "@/components/PlanView";
 import { buildPlots, zones as seedZones } from "@/lib/venue";
 import { aed } from "@/lib/impact";
+import { downloadCsv } from "@/lib/csv";
 import type { Plot } from "@/lib/types";
 
 const Twin3D = dynamic(() => import("@/components/Twin3D"), { ssr: false });
@@ -56,6 +57,11 @@ export default function LayoutEditor() {
           <div className="flex overflow-hidden rounded-md border border-dune bg-white text-sm">
             {(["plan", "3d"] as const).map((v) => <button key={v} onClick={() => setView(v)} className={`px-3 py-1.5 ${view === v ? "bg-ink text-sand" : "text-ink/60"}`}>{v === "3d" ? "3D" : t("Plan", "مخطط")}</button>)}
           </div>
+          <button className="btn-ghost !py-1.5 text-sm" onClick={() => downloadCsv("baqi-plot-bookings.csv", s.plots.map((p) => {
+            const pr = s.producers.find((x) => x.id === p.producerId);
+            const app = s.applications.find((a) => a.plotId === p.id);
+            return { plot: p.code, zone: s.zones.find((z) => z.id === p.zoneId)?.name.en, width_m: p.w, depth_m: p.d, max_height_m: p.maxH, power: p.power ? "yes" : "no", fee_aed: p.fee, status: p.status, exhibitor: pr?.name.en ?? (p.status === "occupied" ? "not on Baqi" : ""), exhibitor_ar: pr?.name.ar ?? "", application: app?.status ?? "", note: app?.note ?? "" };
+          }))}>{t("Export CSV", "تصدير CSV")}</button>
           <button className="btn-ghost !py-1.5 text-sm" onClick={() => { set({ plots: buildPlots(), zones: seedZones }); setSel(null); }}>{t("Reset layout", "إعادة المخطط")}</button>
         </div>
       </div>

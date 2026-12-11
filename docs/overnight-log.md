@@ -26,11 +26,12 @@ Spec: docs/product-design.md. Rules: docs/tatweer-guidelines.md.
 - 01:30 · no unchecked items left, so a health sweep: all 25 routes loaded on localhost at 390 px after the store change, no dev-overlay issues. Small fixes: QR poster title is a real h1; unknown guide shows a heading and a link back to /go. Next small items added below as unchecked.
 - 02:35 · /visit?plot=CODE opens that stall with the route drawn (case-insensitive); Share button on the stall card (system share sheet on phones, copies the link elsewhere); /visit/stalls rows get an "On the map" link (row no longer one big link, so the two links don't nest). Checked in Chrome: D-1-2 and F-1-2 links open with routes, console clean.
 - 03:45 · Inbox dropdown in the header for every role except visitor (unread badge, mark all read, each message links to the screen it is about). Messages are written next to the change: exhibitor sends a design → organizer; organizer approves (link opens the stall on the live map) or asks for changes (with the note) → exhibitor; Send a steward → that youth. Seeded: organizer starts with the pending Ghaf Tree Kitchen design. Checked the full loop in Chrome (send → approve → exhibitor inbox → /visit?plot=D-2-2), console clean; dropdown pinned to the screen edges on phones.
+- 04:35 · CSV export (lib/csv.ts, UTF-8 with BOM so Excel shows Arabic): Layout → "Export CSV" (56 plots: zone, size, height, power, fee, status, exhibitor EN/AR, application status and note); Staffing → "Export CSV for payroll" (shift, zone, role, times, hours, rate, pay for finished shifts, youth, status). Verified the file contents in Chrome by intercepting the download, so nothing was saved to disk. All small items done.
 
 ## Next small items
 - [x] Visitor: share a route link to a stall (deep link /visit?plot=D-1-2).
 - [x] Exhibitor: in-app inbox when the organizer approves or asks for changes.
-- [ ] Organizer: export plot bookings and shift hours as CSV for the finance team.
+- [x] Organizer: export plot bookings and shift hours as CSV for the finance team.
 
 ## Backlog (done in the 00:15 iteration, kept for the record)
 1. Organizer onboarding: /admin/setup wizard (event name and dates, grounds template, zone capacities) so the admin has a first-run flow.
