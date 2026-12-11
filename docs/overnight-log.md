@@ -41,3 +41,4 @@ Spec: docs/product-design.md. Rules: docs/tatweer-guidelines.md.
 4. Impact page: add market-side metrics (plots filled, fees, youth shift hours, alerts handled).
 5. Accessibility pass: focus rings, aria labels on canvas regions, reduced motion (pause walkers).
 6. Lighthouse/perf: lazy-load the twin below the fold on mobile; cap DPR.
+- 06:25 · health check only: deploy of 1991257 succeeded; 15 key production routes return 200.
